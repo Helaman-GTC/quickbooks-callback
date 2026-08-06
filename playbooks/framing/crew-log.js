@@ -332,15 +332,15 @@ function renderFleet(jobs, asOf) {
     L.push(j.card);
   }
 
-  L.push('', 'Discord shortcut: ask Scout `framing jobs` or `framing status`.');
+  L.push('', 'Discord shortcut: ask Talon `framing jobs` or `framing status`.');
   return L.join('\n').replace(/\s+$/, '') + '\n';
 }
 
-/** Machine projection. Sibling of framing-fifo-current.json. */
+/** Machine projection. Sibling of talon_v2_board_latest.json. */
 function fleetJson(jobs, asOf) {
   return {
     schema_version: 1,
-    schema: 'gtc.framing.job_status/v1',
+    schema: 'gtc.talon.framing_job_status/v1',
     generated_at: asOf,
     authority: 'Derived from the awarded job file and the crew day log. JobTread remains the job system of record; QBO remains the money record.',
     counts: {
@@ -468,8 +468,20 @@ if (cmd === 'add') {
   const jobPaths = [jobArg, ...rest.filter((a) => a.endsWith('.json'))]
     .map((a) => resolve(a.startsWith('/') ? a : join(process.cwd(), a)));
   const asOf = arg(rest, 'asof') ?? new Date().toISOString().slice(0, 10);
-  const profile = arg(rest, 'profile') ?? join(process.env.HOME ?? '', '.hermes/profiles/scout');
-  const outDir = arg(rest, 'out-dir') ?? join(profile, 'data/scout-system');
+  // TALON owns this, not Scout. Operating playbook 3: Talon keeps every active
+  // job moving - owners, next actions, dates, blockers, change-order triggers,
+  // verified closeout. Scout is pre-award estimating and its lifecycle ends at
+  // SENT_VERIFIED; Murdock is awarded, so it is out of Scout's lane entirely.
+  //
+  // Scout receives exactly one thing from here, and only at close-out: the
+  // measured SF/man-hour for the rate card (G-04 / G-20). That is `export`.
+  //
+  // UNVERIFIED: Talon's control plane is documented as talon-v2/state/talon-v2.db
+  // plus talon_v2_board_latest.json, but I have not seen talon_v2_control.py, so
+  // the directory below and the _latest naming are inferred from the playbook,
+  // not read from code. Override with --out-dir until confirmed.
+  const profile = arg(rest, 'profile') ?? join(process.env.HOME ?? '', '.hermes/profiles/talon');
+  const outDir = arg(rest, 'out-dir') ?? join(profile, 'talon-v2/state');
 
   const jobs = [...new Set(jobPaths)].map((jp) => {
     const jm = model(JSON.parse(readFileSync(jp, 'utf8')));
@@ -491,9 +503,9 @@ if (cmd === 'add') {
 
   const text = renderFleet(jobs, asOf);
   if (!rest.includes('--stdout-only')) {
-    atomicText(join(outDir, 'framing-job-status-current.md'), text);
-    atomicText(join(outDir, 'framing-job-status-current.json'), jsonAscii(fleetJson(jobs, asOf)));
-    console.error(`wrote ${join(outDir, 'framing-job-status-current.{md,json}')}`);
+    atomicText(join(outDir, 'talon_framing_status_latest.md'), text);
+    atomicText(join(outDir, 'talon_framing_status_latest.json'), jsonAscii(fleetJson(jobs, asOf)));
+    console.error(`wrote ${join(outDir, 'talon_framing_status_latest.{md,json}')}`);
   }
   console.log(text);
 } else if (cmd === 'export') {

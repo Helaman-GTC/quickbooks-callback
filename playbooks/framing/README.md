@@ -100,24 +100,31 @@ scheduled crew-day. Without that, the clause is just words on a signed document.
 
 ### The push
 
-`crew-log.js push` writes a sibling of Scout's FIFO projection:
+**Talon owns this, not Scout.** Operating playbook §3 gives Talon *"keep every
+active job moving — accountable owners, next actions, dates, blockers,
+change-order triggers, and verified closeout."* Scout is pre-award estimating and
+its lifecycle ends at `SENT_VERIFIED`; an awarded job is out of its lane.
+
+Scout receives exactly one thing from here, and only at close-out: the measured
+SF/man-hour for the rate card (G-04 / G-20). That's `export`, not `push`.
 
 ```
-~/.hermes/profiles/scout/data/scout-system/
-    framing-fifo-current.{json,md}          <- Scout's bid queue (existing)
-    framing-job-status-current.{json,md}    <- awarded job execution (this)
+~/.hermes/profiles/talon/talon-v2/state/
+    talon_v2_board_latest.json              <- Talon's board (existing)
+    talon_framing_status_latest.{json,md}   <- awarded framing jobs (this)
 ```
 
-Matched against `lanes/scout/scout_bid_log.py`:
+Write mechanics were read from `lanes/scout/scout_bid_log.py`, which is the one
+publisher whose source I've seen. Talon is assumed to follow the same house style:
 
 | Contract | Matched |
 |---|---|
-| Output dir `<profile>/data/scout-system/` | `--profile`, defaults to the Scout profile |
+| Output dir | `--profile` / `--out-dir`, **inferred for Talon — see below** |
 | One `-current` pair for the whole set | One file covers every active job, not one per job |
 | Atomic write, mode `0600` | Same-dir temp then rename — a reader never catches a half-write |
 | `json.dumps(..., ensure_ascii=True)` | JSON is ASCII-escaped; accents survive as `\uXXXX` |
 | Plain text, ALL-CAPS headers, `- ` bullets | No markdown headings or tables — it's read in Discord |
-| Discord shortcut footer | `ask Scout \`framing jobs\`` |
+| Discord shortcut footer | `ask Talon \`framing jobs\`` |
 
 The message has two parts. A short **exception block for Kurt** — per the operating
 playbook's interrupt-vs-brief split, only real exceptions get named, because a push
@@ -152,9 +159,13 @@ Closes R18 / gap G-04 and feeds G-20.
 - **No R15 client-proposal generator.** `make-agreement.js` covers the crew document
   only. A bid to a builder must satisfy HC-3 (crane + nails as one line) and HC-6
   (written inclusions/exclusions) — see `PLAYBOOK.md` §10.
-- **`push` writes the projection; a cron still has to run it.** The files land
-  beside `framing-fifo-current.*` in the shape Scout already publishes, but nothing
-  schedules `push` yet and no Discord handler answers `framing jobs`.
+- **Talon's output path is inferred, not verified.** The playbook documents
+  `talon-v2/state/talon-v2.db` and `talon_v2_board_latest.json`, so the directory
+  and the `_latest` naming are read off that, not off `talon_v2_control.py`.
+  Override with `--out-dir` until confirmed.
+- **`push` writes the projection; a cron still has to run it.** `talondailyaccount`
+  (6:50 weekdays, "daily schedule accountability") is the natural host — that cron
+  is already exactly this job. No Discord handler answers `framing jobs` yet.
 - **R19.2 gap is now fillable.** v2.9 states GTC holds no cost figures for crane,
   nails or mobilization. This model carries Kurt-confirmed figures for all three
   (`jobs/murdock.json → costs`). They should go back into v2.9.
