@@ -22,7 +22,7 @@
  *   node crew-log.js export jobs/murdock.json           # v2.9 crew-day-log rows (CSV)
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { dirname, resolve, join, basename } from 'node:path';
 import { model } from './piece-rate.js';
 
@@ -287,75 +287,114 @@ function attention(m, roll, log, asOf) {
 }
 
 /**
- * The message Scout pushes to Kurt. Two parts: a short exception block for him,
- * then a clean block he forwards straight to the lead without editing.
+ * Renders in Scout's projection house style, matched from
+ * lanes/scout/scout_bid_log.py -> render_framing_fifo():
+ *   ALL-CAPS plain-text headers, no markdown, "- " bullets, a pipe-delimited
+ *   counts line, and a Discord shortcut footer. This is read in Discord, not
+ *   rendered as markdown, so tables and "#" headings would be noise.
+ *
+ * One "-current" file covers every active job, the same way framing-fifo-current
+ * covers the whole bid queue — one message, not one per job.
  */
-function pushView(m, roll, log, asOf, crewLang) {
-  const items = attention(m, roll, log, asOf);
-  const actions = items.filter((i) => i.level === 'action');
-  const L = [];
+function renderFleet(jobs, asOf) {
+  const running = jobs.filter((j) => j.roll.crewDaysUsed > 0);
+  const behind = running.filter((j) => j.pace === 'BEHIND');
+  const allActions = jobs.flatMap((j) => j.items.filter((i) => i.level === 'action').map((i) => ({ job: j, i })));
 
-  const pace = roll.crewDaysUsed === 0 ? 'NOT STARTED'
-    : roll.sqft - roll.expectedSqftByNow > roll.expectedSqftByNow * 0.05 ? 'AHEAD'
-    : roll.expectedSqftByNow - roll.sqft > roll.expectedSqftByNow * 0.05 ? 'BEHIND'
-    : 'ON PLAN';
+  const L = [
+    'GTC FRAMING JOBS - LIVE',
+    `Running ${running.length} | On plan ${running.length - behind.length} | ` +
+    `Behind ${behind.length} | Needs you ${allActions.length}`,
+    '',
+    'NEEDS YOU',
+  ];
+  if (!allActions.length) L.push('- Nothing needs you.');
+  else for (const { job, i } of allActions) L.push(`- ${job.short}: ${i.text}`);
 
-  L.push(`FRAMING — ${m.cfg.job.name.split('—')[0].trim()}`);
-  L.push(`Day ${roll.crewDaysUsed} of ${roll.crewDaysPlanned} · ${pace}` +
-    (roll.measuredSqftPerManHour ? ` · ${roll.measuredSqftPerManHour} SF/mh` : ''));
-  L.push('');
-
-  if (!items.length) {
-    L.push('Nothing needs you.');
-  } else {
-    L.push(actions.length ? `${actions.length} need${actions.length === 1 ? 's' : ''} you:` : 'FYI:');
-    for (const i of items) L.push(`${i.level === 'action' ? '!' : '·'} ${i.text}`);
+  L.push('', 'RUNNING');
+  if (!running.length) L.push('- No framing job is running.');
+  for (const j of running) {
+    L.push(`- ${j.short} - day ${j.roll.crewDaysUsed} of ${j.roll.crewDaysPlanned} - ${j.pace}` +
+      (j.roll.measuredSqftPerManHour ? ` - ${j.roll.measuredSqftPerManHour} SF/mh` : ''));
+    if (j.roll.nextDraw) {
+      L.push(`  next: ${j.roll.nextDraw.milestone} (day ${j.roll.nextDraw.dueByWorkday}) ${money(j.roll.nextDraw.amount)}`);
+    }
   }
-  L.push('');
-  L.push('─── forward to lead ───');
-  L.push('');
-  L.push(statusView(m, roll, crewLang));
-  return L.join('\n');
+
+  const notStarted = jobs.filter((j) => j.roll.crewDaysUsed === 0);
+  if (notStarted.length) {
+    L.push('', 'NOT STARTED');
+    for (const j of notStarted) L.push(`- ${j.short} - ${j.roll.crewDaysPlanned} crew-days scheduled`);
+  }
+
+  for (const j of jobs) {
+    L.push('', `FORWARD TO LEAD - ${j.short} (${j.crewLang})`, '');
+    L.push(j.card);
+  }
+
+  L.push('', 'Discord shortcut: ask Scout `framing jobs` or `framing status`.');
+  return L.join('\n').replace(/\s+$/, '') + '\n';
 }
 
-/** Machine projection, same role as Scout's framing-fifo-current.json. */
-function pushJson(m, roll, log, asOf, crewLang) {
+/** Machine projection. Sibling of framing-fifo-current.json. */
+function fleetJson(jobs, asOf) {
   return {
-    schema: 'gtc.framing.crew_status/v1',
-    generated_asof: asOf ?? null,
-    job: {
-      name: m.cfg.job.name,
-      scout_project_id: (m.cfg._scout ?? '').match(/GTC-SCOUT-\d{4}-\d{4}/)?.[0] ?? null,
-      contract_price: m.cfg.job.contractPrice,
-      piece_rate: m.target.pieceRate,
+    schema_version: 1,
+    schema: 'gtc.framing.job_status/v1',
+    generated_at: asOf,
+    authority: 'Derived from the awarded job file and the crew day log. JobTread remains the job system of record; QBO remains the money record.',
+    counts: {
+      running: jobs.filter((j) => j.roll.crewDaysUsed > 0).length,
+      behind: jobs.filter((j) => j.pace === 'BEHIND').length,
+      not_started: jobs.filter((j) => j.roll.crewDaysUsed === 0).length,
+      needs_you: jobs.reduce((s, j) => s + j.items.filter((i) => i.level === 'action').length, 0),
     },
-    schedule: {
-      crew_days_used: roll.crewDaysUsed,
-      crew_days_planned: roll.crewDaysPlanned,
-      crew_days_left: roll.crewDaysLeft,
-      excused_days: roll.excusedDays,
-      current_phase: roll.currentPhase.key,
-      current_phase_due_day: roll.currentPhase.dueByWorkday,
-    },
-    production: {
-      measured_sqft_per_man_hour: roll.measuredSqftPerManHour,
-      band: m.schedule.bandCheck.band,
-      by_phase: roll.byPhase,
-      man_hours: roll.manHours,
-      sqft_booked: roll.sqft,
-      // R18.1: the band is a borrowed norm. This measured figure is the real
-      // article and is what should feed the rate card at close-out (G-04/G-20).
-      measurement_is_authoritative: roll.measuredSqftPerManHour !== null,
-    },
-    next_draw: roll.nextDraw
-      ? { phase_key: roll.nextDraw.phaseKey, milestone: roll.nextDraw.milestone,
-          due_by_workday: roll.nextDraw.dueByWorkday, amount: roll.nextDraw.amount,
-          gate: roll.nextDraw.gate }
-      : null,
-    paid_to_date: roll.crewEarnedToDate,
-    attention: attention(m, roll, log, asOf),
-    forward_to_lead: { language: crewLang, text: statusView(m, roll, crewLang) },
+    jobs: jobs.map((j) => ({
+      project: j.m.cfg.job.name,
+      scout_project_id: j.scoutId,
+      contract_price: j.m.cfg.job.contractPrice,
+      piece_rate: j.m.target.pieceRate,
+      pace: j.pace,
+      crew_days_used: j.roll.crewDaysUsed,
+      crew_days_planned: j.roll.crewDaysPlanned,
+      crew_days_left: j.roll.crewDaysLeft,
+      excused_days: j.roll.excusedDays,
+      current_phase: j.roll.currentPhase.key,
+      current_phase_due_day: j.roll.currentPhase.dueByWorkday,
+      // R18.1: the 8-12 band is borrowed. This is measured, and is what should
+      // reach the rate card at close-out (G-04 / G-20).
+      measured_sqft_per_man_hour: j.roll.measuredSqftPerManHour,
+      measured_by_phase: j.roll.byPhase,
+      man_hours: j.roll.manHours,
+      sqft_booked: j.roll.sqft,
+      paid_to_date: j.roll.crewEarnedToDate,
+      next_draw: j.roll.nextDraw
+        ? { phase_key: j.roll.nextDraw.phaseKey, milestone: j.roll.nextDraw.milestone,
+            due_by_workday: j.roll.nextDraw.dueByWorkday, amount: j.roll.nextDraw.amount,
+            gate: j.roll.nextDraw.gate }
+        : null,
+      attention: j.items,
+      forward_to_lead: { language: j.crewLang, text: j.card },
+    })),
   };
+}
+
+/**
+ * Atomic write, matching atomic_text() in scout_bid_log.py: same-directory
+ * temp file then rename, mode 0600. A Discord reader must never catch a
+ * half-written projection.
+ */
+function atomicText(path, value) {
+  mkdirSync(dirname(path), { recursive: true });
+  const tmp = `${path}.${process.pid}.tmp`;
+  writeFileSync(tmp, value, { mode: 0o600 });
+  renameSync(tmp, path);
+}
+
+/** Match scout_bid_log.py's json.dumps(..., ensure_ascii=True). */
+function jsonAscii(obj) {
+  return JSON.stringify(obj, null, 2)
+    .replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';
 }
 
 /** Rows in the shape v2.9's capture/GTC_Crew_Day_Log.xlsx expects. */
@@ -425,20 +464,36 @@ if (cmd === 'add') {
 } else if (cmd === 'status') {
   console.log(statusView(m, rollup(m, log), rest.includes('--es') ? 'es' : 'en'));
 } else if (cmd === 'push') {
-  // Written for a cron to run. --asof keeps it deterministic and testable;
-  // without it, today.
+  // Every job file named after the command; defaults to the one given.
+  const jobPaths = [jobArg, ...rest.filter((a) => a.endsWith('.json'))]
+    .map((a) => resolve(a.startsWith('/') ? a : join(process.cwd(), a)));
   const asOf = arg(rest, 'asof') ?? new Date().toISOString().slice(0, 10);
-  const crewLang = arg(rest, 'lang') ?? m.cfg.crew?.language ?? 'es';
-  const roll = rollup(m, log);
-  const slug = basename(jobPath).replace(/\.json$/, '');
-  const outDir = arg(rest, 'out-dir') ?? join(dirname(dirname(jobPath)), 'status');
-  const text = pushView(m, roll, log, asOf, crewLang);
+  const profile = arg(rest, 'profile') ?? join(process.env.HOME ?? '', '.hermes/profiles/scout');
+  const outDir = arg(rest, 'out-dir') ?? join(profile, 'data/scout-system');
 
+  const jobs = [...new Set(jobPaths)].map((jp) => {
+    const jm = model(JSON.parse(readFileSync(jp, 'utf8')));
+    const jl = loadLog(jp);
+    const roll = rollup(jm, jl);
+    const crewLang = arg(rest, 'lang') ?? jm.cfg.crew?.language ?? 'es';
+    const pace = roll.crewDaysUsed === 0 ? 'NOT STARTED'
+      : roll.sqft - roll.expectedSqftByNow > roll.expectedSqftByNow * 0.05 ? 'AHEAD'
+      : roll.expectedSqftByNow - roll.sqft > roll.expectedSqftByNow * 0.05 ? 'BEHIND'
+      : 'ON PLAN';
+    return {
+      m: jm, roll, crewLang, pace,
+      short: jm.cfg.job.name.split('\u2014')[0].trim(),
+      scoutId: (jm.cfg._scout ?? '').match(/GTC-SCOUT-\d{4}-\d{4}/)?.[0] ?? null,
+      items: attention(jm, roll, jl, asOf),
+      card: statusView(jm, roll, crewLang),
+    };
+  });
+
+  const text = renderFleet(jobs, asOf);
   if (!rest.includes('--stdout-only')) {
-    mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, `framing-status-${slug}.md`), text + '\n');
-    writeFileSync(join(outDir, `framing-status-${slug}.json`),
-      JSON.stringify(pushJson(m, roll, log, asOf, crewLang), null, 2) + '\n');
+    atomicText(join(outDir, 'framing-job-status-current.md'), text);
+    atomicText(join(outDir, 'framing-job-status-current.json'), jsonAscii(fleetJson(jobs, asOf)));
+    console.error(`wrote ${join(outDir, 'framing-job-status-current.{md,json}')}`);
   }
   console.log(text);
 } else if (cmd === 'export') {

@@ -100,19 +100,35 @@ scheduled crew-day. Without that, the clause is just words on a signed document.
 
 ### The push
 
-`crew-log.js push` writes `status/framing-status-<job>.{md,json}` — same pattern as
-Scout's `framing-fifo-current.{json,md}`, so Scout surfaces it the way it already
-surfaces the FIFO queue.
+`crew-log.js push` writes a sibling of Scout's FIFO projection:
+
+```
+~/.hermes/profiles/scout/data/scout-system/
+    framing-fifo-current.{json,md}          <- Scout's bid queue (existing)
+    framing-job-status-current.{json,md}    <- awarded job execution (this)
+```
+
+Matched against `lanes/scout/scout_bid_log.py`:
+
+| Contract | Matched |
+|---|---|
+| Output dir `<profile>/data/scout-system/` | `--profile`, defaults to the Scout profile |
+| One `-current` pair for the whole set | One file covers every active job, not one per job |
+| Atomic write, mode `0600` | Same-dir temp then rename — a reader never catches a half-write |
+| `json.dumps(..., ensure_ascii=True)` | JSON is ASCII-escaped; accents survive as `\uXXXX` |
+| Plain text, ALL-CAPS headers, `- ` bullets | No markdown headings or tables — it's read in Discord |
+| Discord shortcut footer | `ask Scout \`framing jobs\`` |
 
 The message has two parts. A short **exception block for Kurt** — per the operating
 playbook's interrupt-vs-brief split, only real exceptions get named, because a push
 that says "everything is fine" every day stops being read within a week. Then a
-clean **forward-to-lead block** in Spanish that goes to the crew unedited.
+**forward-to-lead block** in Spanish that goes to the crew unedited.
 
 Exceptions raised: lead stopped reporting (2+ days silent) · behind pace · milestone
 walk due · excused day logged · production outside the 8–12 band.
 
-`--asof YYYY-MM-DD` makes it deterministic for testing; without it, today.
+Multiple jobs: `push jobs/a.json jobs/b.json`. `--asof YYYY-MM-DD` makes it
+deterministic for testing; without it, today. `--stdout-only` skips the write.
 
 ### Why this file earns its place
 
@@ -136,9 +152,9 @@ Closes R18 / gap G-04 and feeds G-20.
 - **No R15 client-proposal generator.** `make-agreement.js` covers the crew document
   only. A bid to a builder must satisfy HC-3 (crane + nails as one line) and HC-6
   (written inclusions/exclusions) — see `PLAYBOOK.md` §10.
-- **`push` writes the projection; nothing delivers it yet.** The files land in
-  `status/` in the same shape as Scout's `framing-fifo-current.{json,md}`. A Scout
-  cron needs to read and post them — that wiring is not built.
+- **`push` writes the projection; a cron still has to run it.** The files land
+  beside `framing-fifo-current.*` in the shape Scout already publishes, but nothing
+  schedules `push` yet and no Discord handler answers `framing jobs`.
 - **R19.2 gap is now fillable.** v2.9 states GTC holds no cost figures for crane,
   nails or mobilization. This model carries Kurt-confirmed figures for all three
   (`jobs/murdock.json → costs`). They should go back into v2.9.
