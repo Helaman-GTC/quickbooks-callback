@@ -1,0 +1,15 @@
+{
+  "_comment": "CONFIRM framedSqft and crew.size against the actual plan set before you award this. Everything else is a Green Tech default from playbooks/framing/piece-rate.js.",
+  "job": {
+    "name": "New house — 42k framing (new crew)",
+    "contractPrice": 42000,
+    "framedSqft": 3800,
+    "complexity": "custom",
+    "startDate": null
+  },
+  "crew": {
+    "size": 4,
+    "hoursPerDay": 9,
+    "daysPerWeek": 5
+  }
+}
