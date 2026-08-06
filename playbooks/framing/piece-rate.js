@@ -160,11 +160,32 @@ export function buildSchedule(cfg) {
     };
   });
 
+  // Cross-check against Scout's productivity band. GTC-OPERATING-PLAYBOOK HC-4 /
+  // R18.1: the 8–12 gross SF per MAN-HOUR band is a borrowed industry norm, NOT
+  // measured GTC data (gap G-04 — no GTC job has a measured rate yet). Treat it
+  // as a sanity rail on the schedule, never as evidence.
+  const manHours = crewDays * crew.size * crew.hoursPerDay;
+  const grossSqftPerManHour = round(takeoff.gross / manHours, 2);
+  const band = cfg.productivityBand ?? { low: 8, high: 12 };
+  const bandCheck = {
+    grossSqftPerManHour,
+    weightedSqftPerManHour: round(takeoff.weighted / manHours, 2),
+    band,
+    // Fewer SF per man-hour = slower = more forgiving schedule.
+    verdict:
+      grossSqftPerManHour < band.low ? 'conservative — below the band floor, schedule has slack'
+      : grossSqftPerManHour > band.high ? 'AGGRESSIVE — above the band ceiling, schedule may not be real'
+      : 'within the band',
+    crewDaysAtBandLow: Math.ceil(takeoff.gross / band.low / (crew.size * crew.hoursPerDay)),
+    crewDaysAtBandHigh: Math.ceil(takeoff.gross / band.high / (crew.size * crew.hoursPerDay)),
+  };
+
   return {
     sqftPerManDay: pinned ? impliedSqftPerManDay : rate,
     scheduleSource: pinned ? 'pinned' : 'derived',
     impliedSqftPerManDay,
     defaultSqftPerManDay: rate,
+    bandCheck,
     takeoff,
     grossSqft: takeoff.gross,
     weightedSqft: takeoff.weighted,
@@ -411,6 +432,11 @@ function report(m) {
   } else {
     L.push(`Production target       ${String(schedule.sqftPerManDay).padStart(12)} sf per man-day`);
   }
+  const bc = schedule.bandCheck;
+  L.push(`Gross SF per man-hour   ${String(bc.grossSqftPerManHour).padStart(12)}   vs Scout band ${bc.band.low}-${bc.band.high}`);
+  L.push(`  ${bc.verdict}`);
+  L.push(`  band implies ${bc.crewDaysAtBandHigh}-${bc.crewDaysAtBandLow} crew-days; this schedule is ${schedule.crewDays}`);
+  L.push('  (band is a borrowed industry norm per R18.1, not measured GTC data — gap G-04)');
   L.push(`Total man-days          ${String(schedule.manDays).padStart(12)}`);
   L.push(`CREW DAYS TO COMPLETE   ${String(schedule.crewDays).padStart(12)}  <-- the number the crew commits to`);
   L.push(`Calendar                ${String(schedule.calendarWeeks).padStart(12)} weeks`);

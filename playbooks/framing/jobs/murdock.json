@@ -164,5 +164,21 @@
     }
   ],
   "_schedule": "Schedule set by Kurt: 5 framers x 4 weeks = 20 crew-days. This PINS the schedule and overrides the model's derived production rate. Implied rate is reported on every run - check it against actuals at close-out.",
-  "_award": "Awarded $24,000 = ~$1,200/day x 20 days (Kurt's number). $26.67/man-hour."
+  "_award": "Awarded $24,000 = ~$1,200/day x 20 days (Kurt's number). $26.67/man-hour.",
+  "_scout": "Scout project GTC-SCOUT-2026-0048 (Murdock Residence). Drive: https://drive.google.com/drive/folders/1F2ANEzl3FT9lXyAPqLDQYO13yj-c6nOV",
+  "_canonical": {
+    "source": "GTC-OPERATING-PLAYBOOK.md v1.0, effective 2026-08-05, Kurt Antonino",
+    "HC-1": "Margin tiers RED 12 / YELLOW 20 / GREEN 30, margin-on-price (price = cost/(1-margin)). Default YELLOW. This model computes margin = price x pct, which IS margin-on-price. Verified consistent.",
+    "HC-2": "No GC fees, supervision fees, general conditions or overhead lines in a framing bid, ever. This is why supervisionPerCrewDay is 0 - it is canonically required, not a preference.",
+    "HC-3": "Framing scope = labor + nails + crane + forklift. Lumber out of scope. WARNING: nails, crane, forklift and transport must appear as ONE 'Crane and Nails' line (R6/R13) on a client-facing proposal, never as separate lines. The itemized cost stack below is INTERNAL ONLY.",
+    "HC-5": "Canonical crew-day cost $1,293.01 at 9hr (Engage PEO 947-PAY-ALLOCATION, 2026-08-04). Note the repo also carries $1,063.81 for a 4-man crew-day (D-02) - two different bases, worth reconciling.",
+    "HC-5.1": "Field labor burden 21.86% = the '$22 per hundred' from the discovery call. It is a PAYROLL BURDEN RATE per $100 of payroll, not a rate per SF. Framers: $15.00/hr on payroll + $12.00/hr off payroll = $27.00/hr actual comp. 5 x 9 x $27 = $1,215/day, which is Kurt's ~$1,200/day figure.",
+    "R18.1": "The 8-12 gross SF per man-hour band is a BORROWED industry norm, not measured GTC data (gap G-04). Used here only as a sanity rail on the schedule.",
+    "G-20": "No estimate-to-actual feedback has ever reached Scout's rate card. Logging actual crew-days at close-out on this job is the first entry."
+  },
+  "_bandcheck": "20 crew-days => 7.97 gross SF/man-hour. The 8-12 band implies 14-20 crew-days, so this schedule sits at the conservative edge of the band and has slack. The model's own 'complex' default (32 weighted sf/man-day) implied 38 crew-days = 5.25 SF/man-hour, well below the band floor - the default was too slow and should be recalibrated after close-out.",
+  "productivityBand": {
+    "low": 8,
+    "high": 12
+  }
 }
