@@ -52,7 +52,12 @@ export const DEFAULTS = {
   costs: {
     craneHours: 12,            // truss set + beam set, incl. travel/minimums
     craneRate: 275,            // $/hr
+    // Owned equipment is not free, but it is not rental either. 'owned' bills
+    // fuel + maintenance + wear per crew-day; 'rented' bills by the month with
+    // a one-month minimum. Getting this wrong on a 4-week job is ~$1,700.
+    forkliftMode: 'rented',    // 'rented' | 'owned'
     forkliftMonthly: 2600,     // telehandler rental, min 1 month
+    forkliftOwnedPerDay: 45,   // fuel, maintenance and wear when you own it
     fastenersPerSqft: 0.35,    // nails, screws, hangers, straps
     consumablesPerSqft: 0.15,  // blades, glue, chalk, fall protection, layout
     fuelPerCrewDay: 45,
@@ -180,13 +185,19 @@ export function buildCostStack(cfg, schedule) {
   const gross = schedule.grossSqft;
   const lines = [
     { key: 'crane',       name: `Crane — ${costs.craneHours} hrs @ ${money(costs.craneRate)}/hr`, amount: costs.craneHours * costs.craneRate },
-    { key: 'forklift',    name: `Telehandler — ${schedule.forkliftMonths} mo @ ${money(costs.forkliftMonthly)}/mo`, amount: schedule.forkliftMonths * costs.forkliftMonthly },
+    costs.forkliftMode === 'owned'
+      ? { key: 'forklift', name: `Telehandler (owned) — ${schedule.crewDays} crew-days @ ${money(costs.forkliftOwnedPerDay)}/day fuel & maint`, amount: schedule.crewDays * costs.forkliftOwnedPerDay }
+      : { key: 'forklift', name: `Telehandler (rented) — ${schedule.forkliftMonths} mo @ ${money(costs.forkliftMonthly)}/mo`, amount: schedule.forkliftMonths * costs.forkliftMonthly },
     { key: 'fasteners',   name: `Nails & hardware — ${gross.toLocaleString()} sf gross @ $${costs.fastenersPerSqft}/sf`, amount: gross * costs.fastenersPerSqft },
     { key: 'consumables', name: `Consumables — ${gross.toLocaleString()} sf gross @ $${costs.consumablesPerSqft}/sf`, amount: gross * costs.consumablesPerSqft },
     { key: 'fuel',        name: `Fuel & truck — ${schedule.crewDays} crew-days @ ${money(costs.fuelPerCrewDay)}`, amount: schedule.crewDays * costs.fuelPerCrewDay },
     { key: 'supervision', name: `Supervision — ${schedule.crewDays} crew-days @ ${money(costs.supervisionPerCrewDay)}`, amount: schedule.crewDays * costs.supervisionPerCrewDay },
     { key: 'warranty',    name: `Warranty / callback reserve — ${(costs.warrantyReservePct * 100).toFixed(1)}%`, amount: job.contractPrice * costs.warrantyReservePct },
-  ].map((l) => ({ ...l, amount: round(l.amount) }));
+  ].map((l) => ({ ...l, amount: round(l.amount) }))
+   // A zeroed line means the cost isn't carried by the job at all (owned kit,
+   // builder-supplied hardware, supervision booked to overhead). Drop it rather
+   // than printing $0 rows that read like an oversight.
+   .filter((l) => l.amount > 0);
 
   const total = lines.reduce((s, l) => s + l.amount, 0);
 

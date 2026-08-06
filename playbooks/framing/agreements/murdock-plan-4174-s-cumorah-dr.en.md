@@ -10,14 +10,19 @@
 
 ## 1. The price
 
-**$17,000 for the complete framing package**, paid on the milestone
+**$24,000 for the complete framing package**, paid on the milestone
 schedule in section 4.
 
 This is a fixed piece rate. It does not change based on how many days you take
 or how many men you run.
 
-**What Green Tech supplies:** all nails and hardware, crane, forklift/telehandler,
+**What Green Tech supplies:** nails, crane, forklift/telehandler,
 and the lumber package from the builder.
+
+**Holdowns, straps, hangers and shear hardware come in the builder's lumber
+package** — not from Green Tech and not from you. If something is missing or
+short, tell Kurt the same day; that's an excused delay under section 5, not
+something for you to go buy.
 
 **What the crew supplies:** labor, hand and power tools, consumable blades, and
 your own fall protection.
@@ -51,15 +56,15 @@ The price is fixed, so the days you save go straight into your pocket:
 
 | Days to finish | What the crew earns per man-hour |
 |---:|---:|
-| 14 days | **$26.98** |
-| 16 days | $23.61 |
-| 18 days | $20.99 |
-| **20 days (target)** | **$18.89** |
-| 22 days | $17.17 |
-| 24 days | $15.74 |
+| 14 days | **$38.10** |
+| 16 days | $33.33 |
+| 18 days | $29.63 |
+| **20 days (target)** | **$26.67** |
+| 22 days | $24.24 |
+| 24 days | $22.22 |
 
 Same house. Same money. Finishing 6 days early is a
-$8.10-an-hour raise.
+$11.43-an-hour raise.
 
 ---
 
@@ -67,13 +72,13 @@ $8.10-an-hour raise.
 
 | Milestone | Due by day | Amount | What has to be true to release it |
 |---|---:|---:|---|
-| Main floor deck — TJI/LVL, FB beams over basement | 4 | $2,550 | Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule |
-| Main floor walls — 10' plates, shear, holdowns | 9 | $4,250 | Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued |
-| Roof — trusses, vaulted trusses, TJI | 14 | $3,400 | Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted |
-| Roof sheathing, fascia, overhangs | 16 | $2,550 | Roof sheathing 15/32" min nailed to schedule, fascia straight, ready for dry-in |
-| Exterior sheathing, shear panels, hardware | 20 | $2,550 | Exterior sheathing and shear complete, every strap and hanger fully nailed |
-| Punch, clean, frame inspection | 20 | $1,700 | Frame inspection PASSED first try, site broom-clean |
-| **Total** | | **$17,000** | |
+| Main floor deck — TJI/LVL, FB beams over basement | 4 | $3,600 | Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule |
+| Main floor walls — 10' plates, shear, holdowns | 9 | $6,000 | Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued |
+| Roof — trusses, vaulted trusses, TJI | 14 | $4,800 | Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted |
+| Roof sheathing, fascia, overhangs | 16 | $3,600 | Roof sheathing 15/32" min nailed to schedule, fascia straight, ready for dry-in |
+| Exterior sheathing, shear panels, hardware | 20 | $3,600 | Exterior sheathing and shear complete, every strap and hanger fully nailed |
+| Punch, clean, frame inspection | 20 | $2,400 | Frame inspection PASSED first try, site broom-clean |
+| **Total** | | **$24,000** | |
 
 Kurt walks each milestone with the lead before the draw is released. Payment
 goes out within 5 business days of the walk.

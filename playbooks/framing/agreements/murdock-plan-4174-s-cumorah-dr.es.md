@@ -14,14 +14,19 @@
 
 ## 1. El precio
 
-**$17,000 por el paquete completo de armazón (framing)**, pagado según el
+**$24,000 por el paquete completo de armazón (framing)**, pagado según el
 programa de pagos de la sección 4.
 
 Este es un precio fijo a destajo. No cambia según cuántos días se tomen ni
 cuántos hombres trabajen.
 
-**Lo que aporta Green Tech:** todos los clavos y herrajes, la grúa (crane), el
+**Lo que aporta Green Tech:** los clavos, la grúa (crane), el
 montacargas (forklift/telehandler), y el paquete de madera del constructor.
+
+**Los holdowns, amarres, hangers y herrajes de shear vienen en el paquete de
+madera del constructor** — no los pone Green Tech ni ustedes. Si algo falta o
+está incompleto, avísele a Kurt el mismo día; eso es una demora justificada
+bajo la sección 5, no algo que ustedes tengan que ir a comprar.
 
 **Lo que aporta la cuadrilla:** la mano de obra, herramientas manuales y
 eléctricas, discos y hojas de corte, y su propia protección contra caídas.
@@ -55,15 +60,15 @@ El precio es fijo, así que cada día que ahorren se les queda a ustedes:
 
 | Días para terminar | Lo que gana la cuadrilla por hora-hombre |
 |---:|---:|
-| 14 días | **$26.98** |
-| 16 días | $23.61 |
-| 18 días | $20.99 |
-| **20 días (meta)** | **$18.89** |
-| 22 días | $17.17 |
-| 24 días | $15.74 |
+| 14 días | **$38.10** |
+| 16 días | $33.33 |
+| 18 días | $29.63 |
+| **20 días (meta)** | **$26.67** |
+| 22 días | $24.24 |
+| 24 días | $22.22 |
 
 La misma casa. El mismo dinero. Terminar 6 días antes son
-$8.10 más por hora.
+$11.43 más por hora.
 
 ---
 
@@ -71,13 +76,13 @@ $8.10 más por hora.
 
 | Etapa | Para el día | Monto | Lo que se requiere para liberar el pago |
 |---|---:|---:|---|
-| Piso principal — TJI/LVL y vigas FB sobre el sótano | 4 | $2,550 | Piso a escuadra y a nivel, vigas FB y columnas HSS colocadas según S-2, pegado y clavado según el plano |
-| Muros del piso principal — soleras de 10', shear, holdowns | 9 | $4,250 | Muros a plomo y alineados, esquinas a escuadra, los 74 paneles de shear clavados según el plano, holdowns apretados |
-| Techo — trusses, trusses abovedados (vaulted), TJI | 14 | $3,400 | Trusses y trusses abovedados colocados y arriostrados según la ingeniería, vigas de acero asentadas y atornilladas |
-| Forro de techo, fascia, aleros | 16 | $2,550 | Forro de techo mínimo 15/32" clavado según el plano, fascia derecha, listo para impermeabilizar |
-| Forro exterior, paneles de corte (shear), herrajes | 20 | $2,550 | Forro exterior y shear completos, cada amarre y hanger completamente clavado |
-| Detalles finales, limpieza, inspección de armazón | 20 | $1,700 | La inspección de armazón pasa A LA PRIMERA, obra limpia con escoba |
-| **Total** | | **$17,000** | |
+| Piso principal — TJI/LVL y vigas FB sobre el sótano | 4 | $3,600 | Piso a escuadra y a nivel, vigas FB y columnas HSS colocadas según S-2, pegado y clavado según el plano |
+| Muros del piso principal — soleras de 10', shear, holdowns | 9 | $6,000 | Muros a plomo y alineados, esquinas a escuadra, los 74 paneles de shear clavados según el plano, holdowns apretados |
+| Techo — trusses, trusses abovedados (vaulted), TJI | 14 | $4,800 | Trusses y trusses abovedados colocados y arriostrados según la ingeniería, vigas de acero asentadas y atornilladas |
+| Forro de techo, fascia, aleros | 16 | $3,600 | Forro de techo mínimo 15/32" clavado según el plano, fascia derecha, listo para impermeabilizar |
+| Forro exterior, paneles de corte (shear), herrajes | 20 | $3,600 | Forro exterior y shear completos, cada amarre y hanger completamente clavado |
+| Detalles finales, limpieza, inspección de armazón | 20 | $2,400 | La inspección de armazón pasa A LA PRIMERA, obra limpia con escoba |
+| **Total** | | **$24,000** | |
 
 Kurt recorre cada etapa con el líder de cuadrilla antes de liberar el pago. El
 pago sale dentro de los 5 días hábiles después del recorrido.

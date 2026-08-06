@@ -143,23 +143,23 @@
     "lines": [
       {
         "key": "crane",
-        "label": "Crane — 20 hrs @ $325/hr",
-        "amount": 6500
+        "label": "Crane — 6 hrs @ $300/hr",
+        "amount": 1800
       },
       {
         "key": "forklift",
-        "label": "Telehandler — 1 mo @ $2,600/mo",
-        "amount": 2600
+        "label": "Telehandler (owned) — 20 crew-days @ $45/day fuel & maint",
+        "amount": 900
       },
       {
         "key": "fasteners",
-        "label": "Nails & hardware — 7,177 sf gross @ $0.35/sf",
-        "amount": 2512
+        "label": "Nails & hardware — 7,177 sf gross @ $0.15/sf",
+        "amount": 1077
       },
       {
         "key": "consumables",
-        "label": "Consumables — 7,177 sf gross @ $0.15/sf",
-        "amount": 1077
+        "label": "Consumables — 7,177 sf gross @ $0.06/sf",
+        "amount": 431
       },
       {
         "key": "fuel",
@@ -167,49 +167,44 @@
         "amount": 900
       },
       {
-        "key": "supervision",
-        "label": "Supervision — 20 crew-days @ $120",
-        "amount": 2400
-      },
-      {
         "key": "warranty",
         "label": "Warranty / callback reserve — 1.5%",
         "amount": 630
       }
     ],
-    "total": 16619,
-    "time_dependent_total": 5900,
-    "burn_per_extra_crew_day": 295
+    "total": 5738,
+    "time_dependent_total": 1800,
+    "burn_per_extra_crew_day": 90
   },
   "piece_rate": {
-    "awarded": 17000,
+    "awarded": 24000,
     "awarded_tier": "awarded",
-    "per_sqft": 2.37,
-    "crew_hourly_equivalent": 18.89,
+    "per_sqft": 3.34,
+    "crew_hourly_equivalent": 26.67,
     "tiers": [
       {
         "tier": "red",
         "margin_pct": 0.12,
         "margin_dollars": 5040,
-        "piece_rate": 20341,
-        "per_sqft": 2.83,
-        "crew_hourly_equivalent": 22.6
+        "piece_rate": 31222,
+        "per_sqft": 4.35,
+        "crew_hourly_equivalent": 34.69
       },
       {
         "tier": "yellow",
         "margin_pct": 0.2,
         "margin_dollars": 8400,
-        "piece_rate": 16981,
-        "per_sqft": 2.37,
-        "crew_hourly_equivalent": 18.87
+        "piece_rate": 27862,
+        "per_sqft": 3.88,
+        "crew_hourly_equivalent": 30.96
       },
       {
         "tier": "green",
         "margin_pct": 0.3,
         "margin_dollars": 12600,
-        "piece_rate": 12781,
-        "per_sqft": 1.78,
-        "crew_hourly_equivalent": 14.2
+        "piece_rate": 23662,
+        "per_sqft": 3.3,
+        "crew_hourly_equivalent": 26.29
       }
     ]
   },
@@ -219,8 +214,8 @@
       "milestone": "Main floor deck — TJI/LVL, FB beams over basement",
       "due_by_workday": 4,
       "pct": 0.15,
-      "amount": 2550,
-      "cumulative": 2550,
+      "amount": 3600,
+      "cumulative": 3600,
       "gate": "Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule"
     },
     {
@@ -228,8 +223,8 @@
       "milestone": "Main floor walls — 10' plates, shear, holdowns",
       "due_by_workday": 9,
       "pct": 0.25,
-      "amount": 4250,
-      "cumulative": 6800,
+      "amount": 6000,
+      "cumulative": 9600,
       "gate": "Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued"
     },
     {
@@ -237,8 +232,8 @@
       "milestone": "Roof — trusses, vaulted trusses, TJI",
       "due_by_workday": 14,
       "pct": 0.2,
-      "amount": 3400,
-      "cumulative": 10200,
+      "amount": 4800,
+      "cumulative": 14400,
       "gate": "Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted"
     },
     {
@@ -246,8 +241,8 @@
       "milestone": "Roof sheathing, fascia, overhangs",
       "due_by_workday": 16,
       "pct": 0.15,
-      "amount": 2550,
-      "cumulative": 12750,
+      "amount": 3600,
+      "cumulative": 18000,
       "gate": "Roof sheathing 15/32\" min nailed to schedule, fascia straight, ready for dry-in"
     },
     {
@@ -255,8 +250,8 @@
       "milestone": "Exterior sheathing, shear panels, hardware",
       "due_by_workday": 20,
       "pct": 0.15,
-      "amount": 2550,
-      "cumulative": 15300,
+      "amount": 3600,
+      "cumulative": 21600,
       "gate": "Exterior sheathing and shear complete, every strap and hanger fully nailed"
     },
     {
@@ -264,8 +259,8 @@
       "milestone": "Punch, clean, frame inspection",
       "due_by_workday": 20,
       "pct": 0.1,
-      "amount": 1700,
-      "cumulative": 17000,
+      "amount": 2400,
+      "cumulative": 24000,
       "gate": "Frame inspection PASSED first try, site broom-clean"
     }
   ],
@@ -290,7 +285,7 @@
     },
     {
       "key": "margin_pct_actual",
-      "target": 0.1995,
+      "target": 0.292,
       "unit": "pct",
       "direction": "higher_is_better"
     },

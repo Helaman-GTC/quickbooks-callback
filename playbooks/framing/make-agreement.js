@@ -52,8 +52,19 @@ const EN = (m) => {
   L.push('This is a fixed piece rate. It does not change based on how many days you take');
   L.push('or how many men you run.');
   L.push('');
-  L.push('**What Green Tech supplies:** all nails and hardware, crane, forklift/telehandler,');
+  // Who buys holdowns, straps and hangers is the single most argued-about line
+  // on a framing job. Derive it from the cost config so the document can never
+  // claim Green Tech supplies hardware that was priced into the lumber package.
+  const hwBuilder = (cfg.costs.hardwareSuppliedBy ?? 'greentech') === 'builder';
+  L.push(`**What Green Tech supplies:** ${hwBuilder ? 'nails' : 'all nails and hardware'}, crane, forklift/telehandler,`);
   L.push('and the lumber package from the builder.');
+  if (hwBuilder) {
+    L.push('');
+    L.push('**Holdowns, straps, hangers and shear hardware come in the builder\'s lumber');
+    L.push('package** — not from Green Tech and not from you. If something is missing or');
+    L.push('short, tell Kurt the same day; that\'s an excused delay under section 5, not');
+    L.push('something for you to go buy.');
+  }
   L.push('');
   L.push('**What the crew supplies:** labor, hand and power tools, consumable blades, and');
   L.push('your own fall protection.');
@@ -235,8 +246,16 @@ const ES = (m) => {
   L.push('Este es un precio fijo a destajo. No cambia según cuántos días se tomen ni');
   L.push('cuántos hombres trabajen.');
   L.push('');
-  L.push('**Lo que aporta Green Tech:** todos los clavos y herrajes, la grúa (crane), el');
+  const hwBuilderEs = (cfg.costs.hardwareSuppliedBy ?? 'greentech') === 'builder';
+  L.push(`**Lo que aporta Green Tech:** ${hwBuilderEs ? 'los clavos' : 'todos los clavos y herrajes'}, la grúa (crane), el`);
   L.push('montacargas (forklift/telehandler), y el paquete de madera del constructor.');
+  if (hwBuilderEs) {
+    L.push('');
+    L.push('**Los holdowns, amarres, hangers y herrajes de shear vienen en el paquete de');
+    L.push('madera del constructor** — no los pone Green Tech ni ustedes. Si algo falta o');
+    L.push('está incompleto, avísele a Kurt el mismo día; eso es una demora justificada');
+    L.push('bajo la sección 5, no algo que ustedes tengan que ir a comprar.');
+  }
   L.push('');
   L.push('**Lo que aporta la cuadrilla:** la mano de obra, herramientas manuales y');
   L.push('eléctricas, discos y hojas de corte, y su propia protección contra caídas.');

@@ -46,7 +46,7 @@
       }
     ],
     "crewDaysTarget": 20,
-    "awardedPieceRate": 17000
+    "awardedPieceRate": 24000
   },
   "crew": {
     "size": 5,
@@ -54,10 +54,20 @@
     "daysPerWeek": 5
   },
   "costs": {
-    "craneHours": 20,
-    "craneRate": 325,
-    "_craneNote": "Two mobilizations. Truss/vaulted-truss set plus a separate heavier pick for structural steel — RB-12 is W14x132, RB-19 is W12x87, plus HSS4x4 columns on both levels. Bigger machine and more hours than a standard truss set.",
-    "forkliftMonthly": 2600
+    "craneHours": 6,
+    "craneRate": 300,
+    "_craneNote": "Kurt: 'most will be done by a fork.' Owned telehandler handles trusses and the bulk of the lifting on this rambler. Crane budgeted only for the heaviest structural steel picks (RB-12 W14x132, RB-19 W12x87). If the fork genuinely covers everything, set craneHours to 0.",
+    "forkliftMode": "owned",
+    "forkliftOwnedPerDay": 45,
+    "_forkliftNote": "Kurt owns the telehandler. Job carries fuel, maintenance and wear only, not rental.",
+    "fastenersPerSqft": 0.15,
+    "_fastenerNote": "Nails only. Holdowns, straps, hangers and shear hardware come in the builder's lumber package.",
+    "consumablesPerSqft": 0.06,
+    "supervisionPerCrewDay": 0,
+    "_supervisionNote": "Kurt's time is booked to overhead, not to the job. Margin below is therefore gross margin before his own time.",
+    "fuelPerCrewDay": 45,
+    "warrantyReservePct": 0.015,
+    "hardwareSuppliedBy": "builder"
   },
   "phases": [
     {
@@ -154,5 +164,5 @@
     }
   ],
   "_schedule": "Schedule set by Kurt: 5 framers x 4 weeks = 20 crew-days. This PINS the schedule and overrides the model's derived production rate. Implied rate is reported on every run - check it against actuals at close-out.",
-  "_award": "Awarded $17,000. Holds exactly 20% margin at 20 crew-days. See murdock-FINDINGS.md for the lever table - $18,000 buys the crew a round $20.00/hr and costs 2.4 points of margin."
+  "_award": "Awarded $24,000 = ~$1,200/day x 20 days (Kurt's number). $26.67/man-hour."
 }
