@@ -1,8 +1,8 @@
 # Acuerdo de Armazón — Precio a Destajo y Programa
 
-> Traducción del documento `crew-agreement.md`. En caso de discrepancia, revisar
-> ambas versiones con Kurt antes de firmar. Se usan los términos en inglés que
-> se hablan en la obra, con la traducción entre paréntesis.
+> Esta es la versión en español del acuerdo. Si algo no queda claro o si las dos
+> versiones no concuerdan, pregúntele a Kurt antes de firmar. Se usan los
+> términos en inglés que se hablan en la obra, con la traducción entre paréntesis.
 
 **Obra:** _______________________  **Dirección:** _______________________
 
