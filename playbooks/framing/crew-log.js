@@ -22,7 +22,7 @@
  *   node crew-log.js export jobs/murdock.json           # v2.9 crew-day-log rows (CSV)
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, join, basename } from 'node:path';
 import { model } from './piece-rate.js';
 
@@ -230,6 +230,134 @@ function wrap(s, w) {
   return out;
 }
 
+/**
+ * What actually needs Kurt. Exception-first, per the operating playbook's
+ * interrupt-vs-brief split (§0.7): routine status goes in the brief, only real
+ * exceptions get called out. A push that says "everything is fine" every day
+ * stops being read within a week.
+ */
+function attention(m, roll, log, asOf) {
+  const items = [];
+  const worked = log.entries.filter((e) => !e.excused);
+  const last = log.entries[log.entries.length - 1];
+
+  // Lead stopped reporting. Silence is the failure mode that hides every other one.
+  if (last && asOf) {
+    const gapDays = Math.floor((Date.parse(asOf) - Date.parse(last.date)) / 86400000);
+    if (gapDays >= 2) {
+      items.push({ level: 'action', text: `No day logged since ${last.date} (${gapDays} days). Lead has stopped reporting.` });
+    }
+  }
+  if (!worked.length) {
+    items.push({ level: 'info', text: 'Job has not started — no days logged yet.' });
+  }
+
+  // Pace against plan.
+  if (roll.crewDaysUsed > 0) {
+    const behind = roll.expectedSqftByNow - roll.sqft;
+    if (behind > roll.expectedSqftByNow * 0.05) {
+      items.push({ level: 'action', text: `Behind pace — ${Math.round(behind).toLocaleString()} SF short of where day ${roll.crewDaysUsed} should be.` });
+    }
+  }
+
+  // A gate is due — that's a walk on Kurt's calendar, and a payment.
+  if (roll.nextDraw && roll.nextDraw.dueByWorkday - roll.crewDaysUsed <= 1) {
+    items.push({
+      level: 'action',
+      text: `Milestone walk due: ${roll.nextDraw.milestone} (day ${roll.nextDraw.dueByWorkday}) — releases ${money(roll.nextDraw.amount)}.`,
+    });
+  }
+
+  // Excused days are a schedule change and often a supplier problem.
+  const recentExcused = log.entries.filter((e) => e.excused).slice(-3);
+  for (const e of recentExcused) {
+    items.push({ level: 'info', text: `Excused day ${e.date} — ${e.reason}` });
+  }
+
+  // Production outside the band is either a real problem or a bad rate card.
+  const band = m.schedule.bandCheck.band;
+  if (roll.measuredSqftPerManHour !== null && roll.crewDaysUsed >= 3) {
+    if (roll.measuredSqftPerManHour < band.low) {
+      items.push({ level: 'action', text: `Production ${roll.measuredSqftPerManHour} SF/man-hour is below the ${band.low}-${band.high} band.` });
+    } else if (roll.measuredSqftPerManHour > band.high) {
+      items.push({ level: 'info', text: `Production ${roll.measuredSqftPerManHour} SF/man-hour is above the band — worth confirming the SF figures are real.` });
+    }
+  }
+  return items;
+}
+
+/**
+ * The message Scout pushes to Kurt. Two parts: a short exception block for him,
+ * then a clean block he forwards straight to the lead without editing.
+ */
+function pushView(m, roll, log, asOf, crewLang) {
+  const items = attention(m, roll, log, asOf);
+  const actions = items.filter((i) => i.level === 'action');
+  const L = [];
+
+  const pace = roll.crewDaysUsed === 0 ? 'NOT STARTED'
+    : roll.sqft - roll.expectedSqftByNow > roll.expectedSqftByNow * 0.05 ? 'AHEAD'
+    : roll.expectedSqftByNow - roll.sqft > roll.expectedSqftByNow * 0.05 ? 'BEHIND'
+    : 'ON PLAN';
+
+  L.push(`FRAMING — ${m.cfg.job.name.split('—')[0].trim()}`);
+  L.push(`Day ${roll.crewDaysUsed} of ${roll.crewDaysPlanned} · ${pace}` +
+    (roll.measuredSqftPerManHour ? ` · ${roll.measuredSqftPerManHour} SF/mh` : ''));
+  L.push('');
+
+  if (!items.length) {
+    L.push('Nothing needs you.');
+  } else {
+    L.push(actions.length ? `${actions.length} need${actions.length === 1 ? 's' : ''} you:` : 'FYI:');
+    for (const i of items) L.push(`${i.level === 'action' ? '!' : '·'} ${i.text}`);
+  }
+  L.push('');
+  L.push('─── forward to lead ───');
+  L.push('');
+  L.push(statusView(m, roll, crewLang));
+  return L.join('\n');
+}
+
+/** Machine projection, same role as Scout's framing-fifo-current.json. */
+function pushJson(m, roll, log, asOf, crewLang) {
+  return {
+    schema: 'gtc.framing.crew_status/v1',
+    generated_asof: asOf ?? null,
+    job: {
+      name: m.cfg.job.name,
+      scout_project_id: (m.cfg._scout ?? '').match(/GTC-SCOUT-\d{4}-\d{4}/)?.[0] ?? null,
+      contract_price: m.cfg.job.contractPrice,
+      piece_rate: m.target.pieceRate,
+    },
+    schedule: {
+      crew_days_used: roll.crewDaysUsed,
+      crew_days_planned: roll.crewDaysPlanned,
+      crew_days_left: roll.crewDaysLeft,
+      excused_days: roll.excusedDays,
+      current_phase: roll.currentPhase.key,
+      current_phase_due_day: roll.currentPhase.dueByWorkday,
+    },
+    production: {
+      measured_sqft_per_man_hour: roll.measuredSqftPerManHour,
+      band: m.schedule.bandCheck.band,
+      by_phase: roll.byPhase,
+      man_hours: roll.manHours,
+      sqft_booked: roll.sqft,
+      // R18.1: the band is a borrowed norm. This measured figure is the real
+      // article and is what should feed the rate card at close-out (G-04/G-20).
+      measurement_is_authoritative: roll.measuredSqftPerManHour !== null,
+    },
+    next_draw: roll.nextDraw
+      ? { phase_key: roll.nextDraw.phaseKey, milestone: roll.nextDraw.milestone,
+          due_by_workday: roll.nextDraw.dueByWorkday, amount: roll.nextDraw.amount,
+          gate: roll.nextDraw.gate }
+      : null,
+    paid_to_date: roll.crewEarnedToDate,
+    attention: attention(m, roll, log, asOf),
+    forward_to_lead: { language: crewLang, text: statusView(m, roll, crewLang) },
+  };
+}
+
 /** Rows in the shape v2.9's capture/GTC_Crew_Day_Log.xlsx expects. */
 function exportCsv(m, log, roll) {
   const rows = [['Date', 'Phase', '# Men', 'Hours each', 'SF completed today', 'Man-hours', 'SF per man-hour']];
@@ -296,6 +424,23 @@ if (cmd === 'add') {
     (roll.measuredSqftPerManHour ? ` | measured ${roll.measuredSqftPerManHour} SF/man-hour` : ''));
 } else if (cmd === 'status') {
   console.log(statusView(m, rollup(m, log), rest.includes('--es') ? 'es' : 'en'));
+} else if (cmd === 'push') {
+  // Written for a cron to run. --asof keeps it deterministic and testable;
+  // without it, today.
+  const asOf = arg(rest, 'asof') ?? new Date().toISOString().slice(0, 10);
+  const crewLang = arg(rest, 'lang') ?? m.cfg.crew?.language ?? 'es';
+  const roll = rollup(m, log);
+  const slug = basename(jobPath).replace(/\.json$/, '');
+  const outDir = arg(rest, 'out-dir') ?? join(dirname(dirname(jobPath)), 'status');
+  const text = pushView(m, roll, log, asOf, crewLang);
+
+  if (!rest.includes('--stdout-only')) {
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, `framing-status-${slug}.md`), text + '\n');
+    writeFileSync(join(outDir, `framing-status-${slug}.json`),
+      JSON.stringify(pushJson(m, roll, log, asOf, crewLang), null, 2) + '\n');
+  }
+  console.log(text);
 } else if (cmd === 'export') {
   console.log(exportCsv(m, log, rollup(m, log)));
 } else {

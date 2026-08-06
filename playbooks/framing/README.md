@@ -89,11 +89,30 @@ node playbooks/framing/crew-log.js add $J --date 2026-08-11 \
 node playbooks/framing/crew-log.js status $J        # phone view, English
 node playbooks/framing/crew-log.js status $J --es   # Spanish
 node playbooks/framing/crew-log.js export $J        # v2.9 crew-day-log CSV
+
+# what Scout pushes to Kurt (cron this)
+node playbooks/framing/crew-log.js push $J
 ```
 
 The log lives at `jobs/<job>-log.json`. The excused-day clause in the agreement
 is enforced here — an excused entry advances the calendar but never burns a
 scheduled crew-day. Without that, the clause is just words on a signed document.
+
+### The push
+
+`crew-log.js push` writes `status/framing-status-<job>.{md,json}` — same pattern as
+Scout's `framing-fifo-current.{json,md}`, so Scout surfaces it the way it already
+surfaces the FIFO queue.
+
+The message has two parts. A short **exception block for Kurt** — per the operating
+playbook's interrupt-vs-brief split, only real exceptions get named, because a push
+that says "everything is fine" every day stops being read within a week. Then a
+clean **forward-to-lead block** in Spanish that goes to the crew unedited.
+
+Exceptions raised: lead stopped reporting (2+ days silent) · behind pace · milestone
+walk due · excused day logged · production outside the 8–12 band.
+
+`--asof YYYY-MM-DD` makes it deterministic for testing; without it, today.
 
 ### Why this file earns its place
 
@@ -117,8 +136,9 @@ Closes R18 / gap G-04 and feeds G-20.
 - **No R15 client-proposal generator.** `make-agreement.js` covers the crew document
   only. A bid to a builder must satisfy HC-3 (crane + nails as one line) and HC-6
   (written inclusions/exclusions) — see `PLAYBOOK.md` §10.
-- **Status view is pull, not push.** The lead has to be handed it. A Discord or
-  SMS delivery path would close that.
+- **`push` writes the projection; nothing delivers it yet.** The files land in
+  `status/` in the same shape as Scout's `framing-fifo-current.{json,md}`. A Scout
+  cron needs to read and post them — that wiring is not built.
 - **R19.2 gap is now fillable.** v2.9 states GTC holds no cost figures for crane,
   nails or mobilization. This model carries Kurt-confirmed figures for all three
   (`jobs/murdock.json → costs`). They should go back into v2.9.
