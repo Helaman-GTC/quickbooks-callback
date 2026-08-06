@@ -4,15 +4,17 @@
 > versiones no concuerdan, pregúntele a Kurt antes de firmar. Se usan los
 > términos en inglés que se hablan en la obra, con la traducción entre paréntesis.
 
-**Obra:** _______________________  **Dirección:** _______________________
+**Obra:** Murdock Plan — 4174 S Cumorah Dr
 
-**Líder de cuadrilla:** _______________________  **Fecha de inicio:** ____________
+**Dirección:** _______________________  **Líder de cuadrilla:** _______________________
+
+**Fecha de inicio:** ____________
 
 ---
 
 ## 1. El precio
 
-**$20,924 por el paquete completo de armazón (framing)**, pagado según el
+**$17,000 por el paquete completo de armazón (framing)**, pagado según el
 programa de pagos de la sección 4.
 
 Este es un precio fijo a destajo. No cambia según cuántos días se tomen ni
@@ -28,20 +30,22 @@ eléctricas, discos y hojas de corte, y su propia protección contra caídas.
 
 ## 2. El programa
 
-**24 días de trabajo**, 4 armadores, jornadas de 9 horas. Aproximadamente 5 semanas.
+**20 días de trabajo**, 5 armadores, jornadas de 9 horas. Aproximadamente 4 semanas.
 
 | # | Fase | Terminado para el día |
 |---:|---|---:|
-| 1 | Trazo, solera inferior (mudsill), pernos de anclaje | 2 |
-| 2 | Piso principal — viguetas y forro (sheathing) | 5 |
-| 3 | Muros del piso principal — armar, levantar, aplomar y alinear | 9 |
-| 4 | Piso superior | 11 |
-| 5 | Muros del piso superior | 14 |
-| 6 | Techo — colocación de trusses / armado en sitio | 17 |
-| 7 | Forro de techo, fascia, aleros | 19 |
-| 8 | Forro exterior, paneles de corte (shear), herrajes | 22 |
-| 9 | Refuerzos (backing), bloqueo, escaleras, detalles interiores | 24 |
-| 10 | Detalles finales, limpieza, inspección de armazón | 24 |
+| 1 | Trazo, solera inferior (mudsill), pernos de anclaje | 1 |
+| 2 | Piso principal — TJI/LVL y vigas FB sobre el sótano | 4 |
+| 3 | Muros divisorios interiores del sótano | 5 |
+| 4 | Muros del piso principal — soleras de 10', shear, holdowns | 9 |
+| 5 | Acero estructural — vigas y columnas HSS | 10 |
+| 6 | Techo — trusses, trusses abovedados (vaulted), TJI | 14 |
+| 7 | Forro de techo, fascia, aleros | 16 |
+| 8 | Armazón de las cocheras — ambos niveles | 17 |
+| 9 | Estructura del patio cubierto y el pórtico | 18 |
+| 10 | Forro exterior, paneles de corte (shear), herrajes | 20 |
+| 11 | Refuerzos (backing), bloqueo, escaleras, ducto del elevador | 20 |
+| 12 | Detalles finales, limpieza, inspección de armazón | 20 |
 
 ---
 
@@ -51,15 +55,15 @@ El precio es fijo, así que cada día que ahorren se les queda a ustedes:
 
 | Días para terminar | Lo que gana la cuadrilla por hora-hombre |
 |---:|---:|
-| 18 días | **$32.29** |
-| 20 días | $29.06 |
-| 22 días | $26.42 |
-| **24 días (meta)** | **$24.22** |
-| 28 días | $20.76 |
-| 30 días | $19.37 |
+| 14 días | **$26.98** |
+| 16 días | $23.61 |
+| 18 días | $20.99 |
+| **20 días (meta)** | **$18.89** |
+| 22 días | $17.17 |
+| 24 días | $15.74 |
 
-La misma casa. El mismo dinero. Seis días más rápido son ocho dólares más
-por hora.
+La misma casa. El mismo dinero. Terminar 6 días antes son
+$8.10 más por hora.
 
 ---
 
@@ -67,12 +71,13 @@ por hora.
 
 | Etapa | Para el día | Monto | Lo que se requiere para liberar el pago |
 |---|---:|---:|---|
-| Muros del piso principal | 9 | $5,231 | A plomo y alineados, esquinas a escuadra, shear clavado según el plano |
-| Muros del piso superior | 14 | $4,185 | Levantados, a plomo y alineados, arriostrado temporal colocado |
-| Forro de techo | 19 | $5,231 | Forro clavado según el plano, fascia derecha, listo para impermeabilizar |
-| Refuerzos, bloqueo, escaleras | 24 | $4,185 | Todo el backing según la lista, escaleras dentro de código |
-| Detalles finales e inspección | 24 | $2,092 | **La inspección de armazón pasa a la primera**, obra limpia |
-| **Total** | | **$20,924** | |
+| Piso principal — TJI/LVL y vigas FB sobre el sótano | 4 | $2,550 | Piso a escuadra y a nivel, vigas FB y columnas HSS colocadas según S-2, pegado y clavado según el plano |
+| Muros del piso principal — soleras de 10', shear, holdowns | 9 | $4,250 | Muros a plomo y alineados, esquinas a escuadra, los 74 paneles de shear clavados según el plano, holdowns apretados |
+| Techo — trusses, trusses abovedados (vaulted), TJI | 14 | $3,400 | Trusses y trusses abovedados colocados y arriostrados según la ingeniería, vigas de acero asentadas y atornilladas |
+| Forro de techo, fascia, aleros | 16 | $2,550 | Forro de techo mínimo 15/32" clavado según el plano, fascia derecha, listo para impermeabilizar |
+| Forro exterior, paneles de corte (shear), herrajes | 20 | $2,550 | Forro exterior y shear completos, cada amarre y hanger completamente clavado |
+| Detalles finales, limpieza, inspección de armazón | 20 | $1,700 | La inspección de armazón pasa A LA PRIMERA, obra limpia con escoba |
+| **Total** | | **$17,000** | |
 
 Kurt recorre cada etapa con el líder de cuadrilla antes de liberar el pago. El
 pago sale dentro de los 5 días hábiles después del recorrido.
@@ -82,7 +87,7 @@ pago sale dentro de los 5 días hábiles después del recorrido.
 ## 5. Días que no cuentan en su contra
 
 El reloj se detiene cuando la demora no es de ustedes. Estos días se suman a
-los 24:
+los 20:
 
 - Paquete de madera tarde, incompleto o equivocado
 - Cambio de plano o de ingeniería a medio trabajo
@@ -140,6 +145,11 @@ el día de la inspección.
 - Juntas del forro alternadas, H-clips o bloqueo en los bordes según el plano
 - Fascia derecha dentro de ¼ de pulgada en 10 pies
 
+**Acero y vigas**
+- Vigas y columnas de acero colocadas según los planos estructurales, bien asentadas y atornilladas
+- Apoyos y bolsas de viga verificados antes de transferir la carga
+- Todos los hangers completamente clavados — todos los agujeros
+
 **Refuerzos y detalles**
 - Backing para gabinetes, tubos y repisas de clóset, soportes de televisión,
   pasamanos, toalleros, barras de apoyo
@@ -148,8 +158,7 @@ el día de la inspección.
   libre de 6 pies 8 pulgadas
 
 **Detalles finales**
-- Todos los hangers completamente clavados — todos los agujeros
-- Ningún holdown olvidado
+- Ningún holdown ni amarre olvidado
 - Obra limpia con escoba, recortes amarrados, basura en el contenedor
 
 ---
@@ -160,11 +169,11 @@ Cada viernes, 20 minutos, Kurt y el líder de cuadrilla. Revisamos cinco número
 
 | | Meta |
 |---|---|
-| Pies cuadrados por día-hombre | 40 |
 | Días usados contra el plan | según el plan |
 | Etapas terminadas en su día | 100% |
 | Horas de trabajo rehecho | 0 |
 | Accidentes de seguridad | 0 |
+| Inspección de armazón a la primera | sí |
 
 Si algo va atrasado, el líder trae el motivo y el plan para corregirlo.
 

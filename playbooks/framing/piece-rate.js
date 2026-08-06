@@ -128,8 +128,15 @@ export function buildSchedule(cfg) {
   if (!rate) throw new Error(`Unknown complexity "${job.complexity}"`);
 
   const takeoff = resolveAreas(job);
-  const manDays = takeoff.weighted / rate;
-  const crewDays = Math.ceil(manDays / crew.size);
+
+  // A schedule set by judgment beats a schedule derived from a guessed
+  // production rate. When crewDaysTarget is pinned, use it and back out the
+  // rate it implies — that implied rate is the calibration point to check
+  // against actuals at close-out.
+  const pinned = job.crewDaysTarget ?? null;
+  const crewDays = pinned ?? Math.ceil((takeoff.weighted / rate) / crew.size);
+  const manDays = pinned ? pinned * crew.size : takeoff.weighted / rate;
+  const impliedSqftPerManDay = round(takeoff.weighted / manDays, 1);
   const calendarWeeks = crewDays / crew.daysPerWeek;
 
   let cumulative = 0;
@@ -141,12 +148,18 @@ export function buildSchedule(cfg) {
       manDays: round(manDays * p.share, 1),
       crewDays: phaseCrewDays,
       cumulativeCrewDays: round(cumulative, 1),
-      dueByWorkday: Math.ceil(cumulative),
+      // round(...,4) first: floating-point drift makes a clean 20.0 land on
+      // 20.000000000000004, which ceils to 21 and puts the last milestone a
+      // day past the schedule the crew signed.
+      dueByWorkday: Math.min(crewDays, Math.ceil(round(cumulative, 4))),
     };
   });
 
   return {
-    sqftPerManDay: rate,
+    sqftPerManDay: pinned ? impliedSqftPerManDay : rate,
+    scheduleSource: pinned ? 'pinned' : 'derived',
+    impliedSqftPerManDay,
+    defaultSqftPerManDay: rate,
     takeoff,
     grossSqft: takeoff.gross,
     weightedSqft: takeoff.weighted,
@@ -244,8 +257,11 @@ export function buildIncentiveCurve(cfg, schedule, costStack, pieceRate) {
 export function buildDraws(cfg, schedule, pieceRate) {
   const byKey = Object.fromEntries(schedule.phases.map((p) => [p.key, p]));
   let cumulative = 0;
-  return cfg.draws.map((d) => {
-    const amount = round(pieceRate * d.pct);
+  const last = cfg.draws.length - 1;
+  return cfg.draws.map((d, i) => {
+    // The final draw absorbs the rounding remainder so the schedule sums to
+    // the awarded piece rate exactly. A signed agreement has to tie out.
+    const amount = i === last ? round(pieceRate) - cumulative : round(pieceRate * d.pct);
     cumulative += amount;
     const phase = byKey[d.after];
     return {
@@ -316,7 +332,26 @@ export function model(overrides = {}) {
   const schedule = buildSchedule(cfg);
   const costStack = buildCostStack(cfg, schedule);
   const tiers = buildTiers(cfg, schedule, costStack);
-  const target = tiers.find((t) => t.tier === 'yellow') ?? tiers[0];
+
+  // Award an explicit number when you've negotiated one; otherwise fall back
+  // to the yellow tier. Real awards are round numbers, not margin arithmetic.
+  let target;
+  if (cfg.job.awardedPieceRate != null) {
+    const pr = cfg.job.awardedPieceRate;
+    const scheduledManHours = schedule.crewDays * cfg.crew.size * cfg.crew.hoursPerDay;
+    const margin = cfg.job.contractPrice - costStack.total - pr;
+    target = {
+      tier: 'awarded',
+      marginPct: round(margin / cfg.job.contractPrice, 4),
+      marginDollars: round(margin),
+      pieceRate: round(pr),
+      pieceRatePerSqft: round(pr / schedule.grossSqft, 2),
+      crewPerManDay: round(pr / (schedule.crewDays * cfg.crew.size)),
+      crewPerManHour: round(pr / scheduledManHours, 2),
+    };
+  } else {
+    target = tiers.find((t) => t.tier === 'yellow') ?? tiers[0];
+  }
   const incentive = buildIncentiveCurve(cfg, schedule, costStack, target.pieceRate);
   const draws = buildDraws(cfg, schedule, target.pieceRate);
 
@@ -358,7 +393,13 @@ function report(m) {
 
   L.push('SCHEDULE');
   rule();
-  L.push(`Production target       ${String(schedule.sqftPerManDay).padStart(12)} sf per man-day`);
+  if (schedule.scheduleSource === 'pinned') {
+    L.push(`Schedule                       PINNED by hand (${schedule.crewDays} crew-days)`);
+    L.push(`Implied production      ${String(schedule.impliedSqftPerManDay).padStart(12)} weighted sf per man-day`);
+    L.push(`  (model default for '${cfg.job.complexity}' would be ${schedule.defaultSqftPerManDay} — track actuals to see who's right)`);
+  } else {
+    L.push(`Production target       ${String(schedule.sqftPerManDay).padStart(12)} sf per man-day`);
+  }
   L.push(`Total man-days          ${String(schedule.manDays).padStart(12)}`);
   L.push(`CREW DAYS TO COMPLETE   ${String(schedule.crewDays).padStart(12)}  <-- the number the crew commits to`);
   L.push(`Calendar                ${String(schedule.calendarWeeks).padStart(12)} weeks`);

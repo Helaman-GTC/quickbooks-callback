@@ -54,88 +54,88 @@
     ]
   },
   "crew": {
-    "size": 4,
+    "size": 5,
     "hours_per_day": 9,
     "days_per_week": 5
   },
   "schedule": {
-    "sqft_per_man_day_target": 32,
-    "man_days": 150.6,
-    "crew_days": 38,
-    "man_hours": 1355,
-    "calendar_weeks": 7.6,
+    "sqft_per_man_day_target": 48.2,
+    "man_days": 100,
+    "crew_days": 20,
+    "man_hours": 900,
+    "calendar_weeks": 4,
     "phases": [
       {
         "key": "layout_sill",
         "name": "Layout, mudsill, anchor bolts",
-        "crew_days": 1.5,
-        "due_by_workday": 2
+        "crew_days": 0.8,
+        "due_by_workday": 1
       },
       {
         "key": "main_deck",
         "name": "Main floor deck — TJI/LVL, FB beams over basement",
-        "crew_days": 4.9,
-        "due_by_workday": 7
+        "crew_days": 2.6,
+        "due_by_workday": 4
       },
       {
         "key": "basement_walls",
         "name": "Basement interior partition walls",
-        "crew_days": 2.6,
-        "due_by_workday": 9
+        "crew_days": 1.4,
+        "due_by_workday": 5
       },
       {
         "key": "main_walls",
         "name": "Main floor walls — 10' plates, shear, holdowns",
-        "crew_days": 7.5,
-        "due_by_workday": 17
+        "crew_days": 4,
+        "due_by_workday": 9
       },
       {
         "key": "steel_set",
         "name": "Structural steel — beams, HSS columns",
-        "crew_days": 1.9,
-        "due_by_workday": 19
+        "crew_days": 1,
+        "due_by_workday": 10
       },
       {
         "key": "roof_structure",
         "name": "Roof — trusses, vaulted trusses, TJI",
-        "crew_days": 6.4,
-        "due_by_workday": 25
+        "crew_days": 3.4,
+        "due_by_workday": 14
       },
       {
         "key": "roof_sheathing",
         "name": "Roof sheathing, fascia, overhangs",
-        "crew_days": 3.8,
-        "due_by_workday": 29
+        "crew_days": 2,
+        "due_by_workday": 16
       },
       {
         "key": "garage",
         "name": "Garage framing — both levels",
-        "crew_days": 3,
-        "due_by_workday": 32
+        "crew_days": 1.6,
+        "due_by_workday": 17
       },
       {
         "key": "patio_porch",
         "name": "Covered patio and porch structure",
-        "crew_days": 1.5,
-        "due_by_workday": 34
+        "crew_days": 0.8,
+        "due_by_workday": 18
       },
       {
         "key": "ext_sheathing",
         "name": "Exterior sheathing, shear panels, hardware",
-        "crew_days": 3,
-        "due_by_workday": 37
+        "crew_days": 1.6,
+        "due_by_workday": 20
       },
       {
         "key": "backing_stairs",
         "name": "Backing, blocking, stairs, elevator shaft",
-        "crew_days": 1.1,
-        "due_by_workday": 38
+        "crew_days": 0.6,
+        "due_by_workday": 20
       },
       {
         "key": "punch",
         "name": "Punch, clean, frame inspection",
-        "crew_days": 0.4,
-        "due_by_workday": 38
+        "crew_days": 0.2,
+        "due_by_workday": 20
       }
     ]
   },
@@ -148,8 +148,8 @@
       },
       {
         "key": "forklift",
-        "label": "Telehandler — 1.76 mo @ $2,600/mo",
-        "amount": 4576
+        "label": "Telehandler — 1 mo @ $2,600/mo",
+        "amount": 2600
       },
       {
         "key": "fasteners",
@@ -163,13 +163,13 @@
       },
       {
         "key": "fuel",
-        "label": "Fuel & truck — 38 crew-days @ $45",
-        "amount": 1710
+        "label": "Fuel & truck — 20 crew-days @ $45",
+        "amount": 900
       },
       {
         "key": "supervision",
-        "label": "Supervision — 38 crew-days @ $120",
-        "amount": 4560
+        "label": "Supervision — 20 crew-days @ $120",
+        "amount": 2400
       },
       {
         "key": "warranty",
@@ -177,39 +177,39 @@
         "amount": 630
       }
     ],
-    "total": 21565,
-    "time_dependent_total": 10846,
-    "burn_per_extra_crew_day": 285
+    "total": 16619,
+    "time_dependent_total": 5900,
+    "burn_per_extra_crew_day": 295
   },
   "piece_rate": {
-    "awarded": 12035,
-    "awarded_tier": "yellow",
-    "per_sqft": 1.68,
-    "crew_hourly_equivalent": 8.8,
+    "awarded": 17000,
+    "awarded_tier": "awarded",
+    "per_sqft": 2.37,
+    "crew_hourly_equivalent": 18.89,
     "tiers": [
       {
         "tier": "red",
         "margin_pct": 0.12,
         "margin_dollars": 5040,
-        "piece_rate": 15395,
-        "per_sqft": 2.15,
-        "crew_hourly_equivalent": 11.25
+        "piece_rate": 20341,
+        "per_sqft": 2.83,
+        "crew_hourly_equivalent": 22.6
       },
       {
         "tier": "yellow",
         "margin_pct": 0.2,
         "margin_dollars": 8400,
-        "piece_rate": 12035,
-        "per_sqft": 1.68,
-        "crew_hourly_equivalent": 8.8
+        "piece_rate": 16981,
+        "per_sqft": 2.37,
+        "crew_hourly_equivalent": 18.87
       },
       {
         "tier": "green",
         "margin_pct": 0.3,
         "margin_dollars": 12600,
-        "piece_rate": 7835,
-        "per_sqft": 1.09,
-        "crew_hourly_equivalent": 5.73
+        "piece_rate": 12781,
+        "per_sqft": 1.78,
+        "crew_hourly_equivalent": 14.2
       }
     ]
   },
@@ -217,68 +217,68 @@
     {
       "phase_key": "main_deck",
       "milestone": "Main floor deck — TJI/LVL, FB beams over basement",
-      "due_by_workday": 7,
+      "due_by_workday": 4,
       "pct": 0.15,
-      "amount": 1805,
-      "cumulative": 1805,
+      "amount": 2550,
+      "cumulative": 2550,
       "gate": "Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule"
     },
     {
       "phase_key": "main_walls",
       "milestone": "Main floor walls — 10' plates, shear, holdowns",
-      "due_by_workday": 17,
+      "due_by_workday": 9,
       "pct": 0.25,
-      "amount": 3009,
-      "cumulative": 4814,
+      "amount": 4250,
+      "cumulative": 6800,
       "gate": "Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued"
     },
     {
       "phase_key": "roof_structure",
       "milestone": "Roof — trusses, vaulted trusses, TJI",
-      "due_by_workday": 25,
+      "due_by_workday": 14,
       "pct": 0.2,
-      "amount": 2407,
-      "cumulative": 7221,
+      "amount": 3400,
+      "cumulative": 10200,
       "gate": "Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted"
     },
     {
       "phase_key": "roof_sheathing",
       "milestone": "Roof sheathing, fascia, overhangs",
-      "due_by_workday": 29,
+      "due_by_workday": 16,
       "pct": 0.15,
-      "amount": 1805,
-      "cumulative": 9026,
+      "amount": 2550,
+      "cumulative": 12750,
       "gate": "Roof sheathing 15/32\" min nailed to schedule, fascia straight, ready for dry-in"
     },
     {
       "phase_key": "ext_sheathing",
       "milestone": "Exterior sheathing, shear panels, hardware",
-      "due_by_workday": 37,
+      "due_by_workday": 20,
       "pct": 0.15,
-      "amount": 1805,
-      "cumulative": 10831,
+      "amount": 2550,
+      "cumulative": 15300,
       "gate": "Exterior sheathing and shear complete, every strap and hanger fully nailed"
     },
     {
       "phase_key": "punch",
       "milestone": "Punch, clean, frame inspection",
-      "due_by_workday": 38,
+      "due_by_workday": 20,
       "pct": 0.1,
-      "amount": 1204,
-      "cumulative": 12035,
+      "amount": 1700,
+      "cumulative": 17000,
       "gate": "Frame inspection PASSED first try, site broom-clean"
     }
   ],
   "kpis": [
     {
       "key": "sqft_per_man_day",
-      "target": 32,
+      "target": 48.2,
       "unit": "sf",
       "direction": "higher_is_better"
     },
     {
       "key": "crew_days_actual_vs_target",
-      "target": 38,
+      "target": 20,
       "unit": "days",
       "direction": "lower_is_better"
     },
@@ -290,7 +290,7 @@
     },
     {
       "key": "margin_pct_actual",
-      "target": 0.2,
+      "target": 0.1995,
       "unit": "pct",
       "direction": "higher_is_better"
     },

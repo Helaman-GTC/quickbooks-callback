@@ -3,8 +3,22 @@
 **4174 S Cumorah Dr, Salt Lake City** · City Point Homes · plans dated 3/3/2026
 **Contract offered: $42,000 labor-only** · Reviewed against the full plan set
 
-> **Recommendation: do not award this at $42,000.** The number is short by
-> roughly $22,000–37,000. Details and the arithmetic below.
+> ## RESOLVED — proceeding at $42,000
+>
+> Kurt's call: **5 framers × 4 weeks (20 crew-days)**, piece rate awarded at
+> **$17,000**, holding **20.0% margin ($8,381)**.
+>
+> The original review below recommended against $42,000. That conclusion rested
+> on a 38-day schedule derived from an assumed production rate of 32 sf/man-day —
+> my estimate, not measured data, and flagged as the weakest input at the time.
+> A 20-day schedule implies **48.2 weighted sf/man-day**, which halves the
+> time-dependent burn and drops carried costs from $21,565 to $16,619. That is
+> what makes the number work.
+>
+> §§1–4 are kept as-written because the takeoff is still correct and the
+> sensitivity analysis is still the right method. **Read them as "what the job
+> costs if the crew runs at 32 sf/man-day," which is the actual risk being
+> carried.** See §7 for what that risk is worth.
 
 ---
 
@@ -96,6 +110,51 @@ The bottom row strips out the steel crane premium and the entire basement — bo
 of which are unambiguously in these plans. Even so it needs **$47,597**.
 
 There is no reading of this plan set where $42,000 works.
+
+---
+
+## 7. The awarded deal, and what it rides on
+
+**$42,000 contract · 5 framers · 20 crew-days · $17,000 piece rate · 20.0% margin**
+
+| | |
+|---|---:|
+| Contract | $42,000 |
+| Carried costs (crane, forklift, nails, fuel, supervision, warranty) | $16,619 |
+| Crew piece rate | $17,000 |
+| **Your margin** | **$8,381 (20.0%)** |
+| Crew's effective rate at 20 days | $18.89/hr |
+
+### The lever, if the crew negotiates
+
+| Piece rate | Crew $/hr | Your margin | Margin % |
+|---:|---:|---:|---:|
+| $16,000 | $17.78 | $9,381 | 22.3% |
+| **$17,000** | **$18.89** | **$8,381** | **20.0%** |
+| $18,000 | $20.00 | $7,381 | 17.6% |
+| $19,000 | $21.11 | $6,381 | 15.2% |
+| $20,000 | $22.22 | $5,381 | 12.8% |
+| $21,000 | $23.33 | $4,381 | 10.4% — below your red floor |
+
+$18,000 buys the crew a round $20.00/hr for 2.4 points of margin. That's the
+obvious concession if they push, and it still clears red.
+
+### What this rides on
+
+The whole deal is the 20-day schedule. Your exposure per extra crew-day is
+**$295** — but the schedule risk is not linear, because the piece rate is fixed.
+If the crew runs at 28 days instead of 20, they earn $13.49/hr and will start
+asking to renegotiate mid-job. That is the failure mode to watch, and it's what
+the weekly check-in exists to catch early.
+
+**Milestone days 4, 9 and 14 are the canaries.** Deck by day 4 and walls by day 9
+are the two that tell you by week two whether 20 days is real. If day 9 slips,
+you know at 25% through the job, not at 80%.
+
+Track actual crew-days at close-out. If the crew lands 20, my 32 sf/man-day
+default is wrong for your crews and should be raised to ~48 for complex work —
+which would change how you bid every job after this one. That's the more
+valuable outcome here than the $8,381.
 
 ---
 

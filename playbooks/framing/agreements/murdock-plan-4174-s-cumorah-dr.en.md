@@ -1,15 +1,17 @@
 # Framing Agreement — Piece Rate & Schedule
 
-**Job:** _______________________  **Address:** _______________________
+**Job:** Murdock Plan — 4174 S Cumorah Dr
 
-**Crew lead:** _______________________  **Start date:** ____________
+**Address:** _______________________  **Crew lead:** _______________________
+
+**Start date:** ____________
 
 ---
 
 ## 1. The price
 
-**$20,924 for the complete framing package**, paid on the milestone schedule in
-section 4.
+**$17,000 for the complete framing package**, paid on the milestone
+schedule in section 4.
 
 This is a fixed piece rate. It does not change based on how many days you take
 or how many men you run.
@@ -24,20 +26,22 @@ your own fall protection.
 
 ## 2. The schedule
 
-**24 working days**, 4 framers, 9-hour days. About 5 weeks.
+**20 working days**, 5 framers, 9-hour days. About 4 weeks.
 
 | # | Phase | Done by workday |
 |---:|---|---:|
-| 1 | Layout, mudsill, anchor bolts | 2 |
-| 2 | Main floor deck — joists + sheathing | 5 |
-| 3 | Main floor walls — build, stand, plumb & line | 9 |
-| 4 | Upper floor deck | 11 |
-| 5 | Upper floor walls | 14 |
-| 6 | Roof — trusses set / stick framing | 17 |
-| 7 | Roof sheathing, fascia, overhangs | 19 |
-| 8 | Exterior sheathing, shear, hardware | 22 |
-| 9 | Backing, blocking, stairs, interior details | 24 |
-| 10 | Punch, clean, frame inspection | 24 |
+| 1 | Layout, mudsill, anchor bolts | 1 |
+| 2 | Main floor deck — TJI/LVL, FB beams over basement | 4 |
+| 3 | Basement interior partition walls | 5 |
+| 4 | Main floor walls — 10' plates, shear, holdowns | 9 |
+| 5 | Structural steel — beams, HSS columns | 10 |
+| 6 | Roof — trusses, vaulted trusses, TJI | 14 |
+| 7 | Roof sheathing, fascia, overhangs | 16 |
+| 8 | Garage framing — both levels | 17 |
+| 9 | Covered patio and porch structure | 18 |
+| 10 | Exterior sheathing, shear panels, hardware | 20 |
+| 11 | Backing, blocking, stairs, elevator shaft | 20 |
+| 12 | Punch, clean, frame inspection | 20 |
 
 ---
 
@@ -47,14 +51,15 @@ The price is fixed, so the days you save go straight into your pocket:
 
 | Days to finish | What the crew earns per man-hour |
 |---:|---:|
-| 18 days | **$32.29** |
-| 20 days | $29.06 |
-| 22 days | $26.42 |
-| **24 days (target)** | **$24.22** |
-| 28 days | $20.76 |
-| 30 days | $19.37 |
+| 14 days | **$26.98** |
+| 16 days | $23.61 |
+| 18 days | $20.99 |
+| **20 days (target)** | **$18.89** |
+| 22 days | $17.17 |
+| 24 days | $15.74 |
 
-Same house. Same money. Six days faster is an eight-dollar-an-hour raise.
+Same house. Same money. Finishing 6 days early is a
+$8.10-an-hour raise.
 
 ---
 
@@ -62,12 +67,13 @@ Same house. Same money. Six days faster is an eight-dollar-an-hour raise.
 
 | Milestone | Due by day | Amount | What has to be true to release it |
 |---|---:|---:|---|
-| Main floor walls | 9 | $5,231 | Plumb and lined, corners square, shear nailed to schedule |
-| Upper floor walls | 14 | $4,185 | Standing, plumb and lined, temporary bracing in place |
-| Roof sheathing | 19 | $5,231 | Sheathing nailed to schedule, fascia straight, ready for dry-in |
-| Backing, blocking, stairs | 24 | $4,185 | All backing per the checklist, stairs within code rise and run |
-| Punch & inspection | 24 | $2,092 | **Frame inspection passes the first time**, site broom-clean |
-| **Total** | | **$20,924** | |
+| Main floor deck — TJI/LVL, FB beams over basement | 4 | $2,550 | Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule |
+| Main floor walls — 10' plates, shear, holdowns | 9 | $4,250 | Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued |
+| Roof — trusses, vaulted trusses, TJI | 14 | $3,400 | Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted |
+| Roof sheathing, fascia, overhangs | 16 | $2,550 | Roof sheathing 15/32" min nailed to schedule, fascia straight, ready for dry-in |
+| Exterior sheathing, shear panels, hardware | 20 | $2,550 | Exterior sheathing and shear complete, every strap and hanger fully nailed |
+| Punch, clean, frame inspection | 20 | $1,700 | Frame inspection PASSED first try, site broom-clean |
+| **Total** | | **$17,000** | |
 
 Kurt walks each milestone with the lead before the draw is released. Payment
 goes out within 5 business days of the walk.
@@ -76,7 +82,7 @@ goes out within 5 business days of the walk.
 
 ## 5. Days that do not count against you
 
-The clock stops when the delay isn't yours. These days are added to the 24:
+The clock stops when the delay isn't yours. These days are added to the 20:
 
 - Lumber package late, short, or wrong
 - Plan or engineering change issued mid-phase
@@ -132,6 +138,11 @@ inspection day.
 - Sheathing joints staggered, H-clips or blocked edges per plan
 - Fascia straight within ¼" in 10 feet
 
+**Steel and beams**
+- Steel beams and columns set to the structural sheets, fully seated and bolted
+- Beam pockets and bearing verified before load is transferred
+- All hangers fully nailed — every hole
+
 **Backing and details**
 - Backing for cabinets, closet rods and shelves, TV mounts, handrails, towel
   bars, grab bars
@@ -139,8 +150,7 @@ inspection day.
 - Stairs: rise and run within code variance, headroom 6'-8"
 
 **Punch**
-- Every hanger fully nailed — all holes
-- No missed holdowns
+- No missed holdowns or straps
 - Site broom-clean, cutoffs bundled, scrap in the dumpster
 
 ---
@@ -151,11 +161,11 @@ Every Friday, 20 minutes, Kurt and the lead. We look at five numbers:
 
 | | Target |
 |---|---|
-| Square feet per man-day | 40 |
 | Days used vs. plan | on plan |
 | Milestones hit by their due day | 100% |
 | Rework hours | 0 |
 | Safety incidents | 0 |
+| Frame inspection first-time pass | yes |
 
 If something is off track, the lead brings the reason and the plan to fix it.
 
