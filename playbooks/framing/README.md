@@ -39,12 +39,60 @@ No dependencies. Plain Node.
 2. Set `contractPrice`, `framedSqft`, `complexity` (`spec` | `custom` | `complex`), `crew.size`
 3. Run it. Award at the **yellow** tier unless the sanity check in `PLAYBOOK.md` §2 says otherwise.
 
-## Confirm before you award this one
+## ⚠️ Live job status — Murdock Plan
 
-Two inputs were assumed from the call, not measured from a plan set:
+The real plan set came in. **`jobs/murdock.json` supersedes `jobs/new-house-42k.json`**
+for the actual house, and the answer changed completely:
 
-- **`framedSqft: 3800`** — drives everything. Over ~4,000 sf and $42,000 is underbid at 20%.
-- **`crew.size: 4`** — a 5-man crew pays the crew $1,111 more *and* holds your 20%.
+- 7,177 sf gross across two levels, 6-car garage, structural steel, butterfly vaults
+- 38 crew-days, not 24
+- **$42,000 is short by $22k–37k.** Read `jobs/murdock-FINDINGS.md` before doing anything else.
+
+**`crew-agreement.md` / `.es.md` are stale for this house.** The $20,924 in them
+was built for the 3,800 sf assumption. Don't hand them to a crew for Murdock —
+re-cut them once the contract price is settled.
+
+`jobs/new-house-42k.json` is kept as the worked example the playbook narrative
+references, not as a live bid.
+
+## Takeoffs with mixed areas
+
+A job can supply an `areas` array instead of a flat `framedSqft`:
+
+```json
+"areas": [
+  { "name": "Main floor living", "sqft": 2883, "weight": 1.00 },
+  { "name": "Basement (finished)", "sqft": 2348, "weight": 0.35 },
+  { "name": "Garage", "sqft": 1404, "weight": 0.60 }
+]
+```
+
+This splits two numbers that are not the same thing:
+
+- **Gross sf** — real area. Drives nails and consumables, and is how you quote $/sf.
+- **Labor-weighted sf** — effort-equivalent area. Drives the schedule and piece rate.
+
+A finished basement is real square footage but only interior partitions on a
+concrete shell — roughly a third of the labor of a main floor. Weighting it at
+1.0 overstates the schedule badly; omitting it understates it.
+
+Conventional weights: main floor `1.00`, finished basement `0.35`, garage `0.60`,
+covered patio/porch `0.50`. Tune from your own close-out data.
+
+## Solving a bid backwards
+
+When a builder hands you a number, check it before you sign:
+
+```js
+import { model, solveContractPrice, crewHourlyAtPrice } from './piece-rate.js';
+const m = model(job);
+crewHourlyAtPrice(m.cfg, m.schedule, m.costStack);   // what the crew clears now
+solveContractPrice(m.cfg, m.schedule, m.costStack);  // what it needs to be worth
+```
+
+`crewHourlyAtPrice` includes a zero-margin row — what the crew earns if you take
+no profit at all. If that number is below market, the contract is unworkable
+regardless of how you split it.
 
 ## Tuning the model
 

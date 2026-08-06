@@ -3,10 +3,12 @@
   "job": {
     "name": "New house — 42k framing (new crew)",
     "contract_price": 42000,
-    "framed_sqft": 3800,
+    "gross_sqft": 3800,
+    "weighted_sqft": 3800,
     "complexity": "custom",
     "start_date": null,
-    "sell_rate_per_sqft": 11.05
+    "sell_rate_per_sqft": 11.05,
+    "areas": null
   },
   "crew": {
     "size": 4,
@@ -96,12 +98,12 @@
       },
       {
         "key": "fasteners",
-        "label": "Nails & hardware — 3,800 sf @ $0.35/sf",
+        "label": "Nails & hardware — 3,800 sf gross @ $0.35/sf",
         "amount": 1330
       },
       {
         "key": "consumables",
-        "label": "Consumables — 3,800 sf @ $0.15/sf",
+        "label": "Consumables — 3,800 sf gross @ $0.15/sf",
         "amount": 570
       },
       {

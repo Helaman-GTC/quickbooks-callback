@@ -26,9 +26,17 @@ export const DEFAULTS = {
   job: {
     name: 'Unnamed job',
     contractPrice: 42000,
-    framedSqft: 3800,          // heated + garage + covered, at full rate
+    framedSqft: 3800,          // used only when `areas` is not supplied
     complexity: 'custom',      // 'spec' | 'custom' | 'complex'
     startDate: null,           // 'YYYY-MM-DD'
+    // Optional takeoff. When present it replaces framedSqft and splits two
+    // numbers that are NOT the same thing:
+    //   gross  = actual area, drives nails/consumables (material scales with area)
+    //   weighted = labor-equivalent area, drives schedule and piece rate
+    // A finished basement is real square footage but only interior partitions —
+    // roughly a third of the labor of a main floor. Weighting it at 1.0 would
+    // badly overstate the schedule; leaving it out entirely understates it.
+    areas: null,               // [{ name, sqft, weight, note }]
   },
 
   crew: {
@@ -96,13 +104,31 @@ function deepMerge(base, override) {
   return out;
 }
 
+/** Resolve the takeoff into gross (material) and weighted (labor) square feet. */
+export function resolveAreas(job) {
+  if (!job.areas || !job.areas.length) {
+    return { gross: job.framedSqft, weighted: job.framedSqft, areas: null };
+  }
+  const areas = job.areas.map((a) => ({
+    ...a,
+    weight: a.weight ?? 1,
+    weightedSqft: round(a.sqft * (a.weight ?? 1)),
+  }));
+  return {
+    areas,
+    gross: round(areas.reduce((s, a) => s + a.sqft, 0)),
+    weighted: round(areas.reduce((s, a) => s + a.weightedSqft, 0)),
+  };
+}
+
 /** Build the schedule: man-days -> crew-days -> calendar weeks. */
 export function buildSchedule(cfg) {
   const { job, crew } = cfg;
   const rate = crew.sqftPerManDay[job.complexity];
   if (!rate) throw new Error(`Unknown complexity "${job.complexity}"`);
 
-  const manDays = job.framedSqft / rate;
+  const takeoff = resolveAreas(job);
+  const manDays = takeoff.weighted / rate;
   const crewDays = Math.ceil(manDays / crew.size);
   const calendarWeeks = crewDays / crew.daysPerWeek;
 
@@ -121,6 +147,9 @@ export function buildSchedule(cfg) {
 
   return {
     sqftPerManDay: rate,
+    takeoff,
+    grossSqft: takeoff.gross,
+    weightedSqft: takeoff.weighted,
     manDays: round(manDays, 1),
     crewDays,
     manHours: round(manDays * crew.hoursPerDay, 0),
@@ -133,11 +162,14 @@ export function buildSchedule(cfg) {
 /** Costs Green Tech carries regardless of what the crew is paid. */
 export function buildCostStack(cfg, schedule) {
   const { costs, job } = cfg;
+  // Materials track GROSS area — a basement partition still eats nails per
+  // square foot of building. Labor tracks weighted area, handled in the schedule.
+  const gross = schedule.grossSqft;
   const lines = [
     { key: 'crane',       name: `Crane — ${costs.craneHours} hrs @ ${money(costs.craneRate)}/hr`, amount: costs.craneHours * costs.craneRate },
     { key: 'forklift',    name: `Telehandler — ${schedule.forkliftMonths} mo @ ${money(costs.forkliftMonthly)}/mo`, amount: schedule.forkliftMonths * costs.forkliftMonthly },
-    { key: 'fasteners',   name: `Nails & hardware — ${job.framedSqft.toLocaleString()} sf @ $${costs.fastenersPerSqft}/sf`, amount: job.framedSqft * costs.fastenersPerSqft },
-    { key: 'consumables', name: `Consumables — ${job.framedSqft.toLocaleString()} sf @ $${costs.consumablesPerSqft}/sf`, amount: job.framedSqft * costs.consumablesPerSqft },
+    { key: 'fasteners',   name: `Nails & hardware — ${gross.toLocaleString()} sf gross @ $${costs.fastenersPerSqft}/sf`, amount: gross * costs.fastenersPerSqft },
+    { key: 'consumables', name: `Consumables — ${gross.toLocaleString()} sf gross @ $${costs.consumablesPerSqft}/sf`, amount: gross * costs.consumablesPerSqft },
     { key: 'fuel',        name: `Fuel & truck — ${schedule.crewDays} crew-days @ ${money(costs.fuelPerCrewDay)}`, amount: schedule.crewDays * costs.fuelPerCrewDay },
     { key: 'supervision', name: `Supervision — ${schedule.crewDays} crew-days @ ${money(costs.supervisionPerCrewDay)}`, amount: schedule.crewDays * costs.supervisionPerCrewDay },
     { key: 'warranty',    name: `Warranty / callback reserve — ${(costs.warrantyReservePct * 100).toFixed(1)}%`, amount: job.contractPrice * costs.warrantyReservePct },
@@ -155,7 +187,8 @@ export function buildCostStack(cfg, schedule) {
 
 /** Piece rate at each margin tier, plus what the crew actually earns per hour. */
 export function buildTiers(cfg, schedule, costStack) {
-  const { contractPrice, framedSqft } = cfg.job;
+  const { contractPrice } = cfg.job;
+  const grossSqft = schedule.grossSqft;
   // Base the crew's effective rate on the SCHEDULED crew-days they commit to,
   // not raw man-days. crewDays is rounded up to a whole day, so this is what
   // they will actually work — and it keeps this table consistent with the
@@ -171,7 +204,9 @@ export function buildTiers(cfg, schedule, costStack) {
       marginPct: pct,
       marginDollars: round(margin),
       pieceRate: round(pieceRate),
-      pieceRatePerSqft: round(pieceRate / framedSqft, 2),
+      // Quoted against GROSS sf — that's how framers talk price, and how a
+      // crew will sanity-check whether the number is worth taking.
+      pieceRatePerSqft: round(pieceRate / grossSqft, 2),
       crewPerManDay: round(pieceRate / scheduledManDays),
       crewPerManHour: round(pieceRate / scheduledManHours, 2),
     };
@@ -225,6 +260,57 @@ export function buildDraws(cfg, schedule, pieceRate) {
   });
 }
 
+/**
+ * Solve the bid backwards: given what the crew must be paid per hour to take
+ * the job, what does the contract have to be worth?
+ *
+ *   contract = (crew cost + carried costs) / (1 - margin)
+ *
+ * Carried costs are computed off the schedule, which doesn't depend on price,
+ * so this is a direct solve rather than an iteration. Use it to sanity-check a
+ * number a builder hands you BEFORE you sign it.
+ */
+export function solveContractPrice(cfg, schedule, costStack, crewHourlyTargets = [28, 30, 32]) {
+  const scheduledManHours = schedule.crewDays * cfg.crew.size * cfg.crew.hoursPerDay;
+  const out = [];
+  for (const hourly of crewHourlyTargets) {
+    const crewCost = hourly * scheduledManHours;
+    for (const [tier, pct] of Object.entries(cfg.marginTiers)) {
+      // Warranty reserve is a % of contract, so strip it out of the fixed
+      // block and fold its rate into the divisor — otherwise the solved price
+      // under-reserves.
+      const fixed = costStack.total - cfg.job.contractPrice * cfg.costs.warrantyReservePct;
+      const required = (crewCost + fixed) / (1 - pct - cfg.costs.warrantyReservePct);
+      out.push({
+        crewHourly: hourly,
+        tier,
+        marginPct: pct,
+        requiredContract: round(required),
+        perSqftGross: round(required / schedule.grossSqft, 2),
+        crewPieceRate: round(crewCost),
+      });
+    }
+  }
+  return out;
+}
+
+/** What the crew actually clears at the current contract price, by margin. */
+export function crewHourlyAtPrice(cfg, schedule, costStack) {
+  const scheduledManHours = schedule.crewDays * cfg.crew.size * cfg.crew.hoursPerDay;
+  const rows = Object.entries(cfg.marginTiers).map(([tier, pct]) => ({
+    tier,
+    marginPct: pct,
+    crewHourly: round((cfg.job.contractPrice - costStack.total - cfg.job.contractPrice * pct) / scheduledManHours, 2),
+  }));
+  // The floor case: Green Tech takes nothing at all.
+  rows.push({
+    tier: 'zero margin',
+    marginPct: 0,
+    crewHourly: round((cfg.job.contractPrice - costStack.total) / scheduledManHours, 2),
+  });
+  return rows;
+}
+
 export function model(overrides = {}) {
   const cfg = deepMerge(DEFAULTS, overrides);
   const schedule = buildSchedule(cfg);
@@ -251,10 +337,24 @@ function report(m) {
   L.push(`FRAMING PIECE RATE & SCHEDULE — ${job.name}`);
   rule('═');
   L.push(`Contract (labor-only)   ${money(job.contractPrice).padStart(12)}`);
-  L.push(`Framed square footage   ${job.framedSqft.toLocaleString().padStart(12)} sf   (${job.complexity})`);
-  L.push(`Sell rate               ${('$' + (job.contractPrice / job.framedSqft).toFixed(2)).padStart(12)} /sf`);
+  L.push(`Gross framed area       ${schedule.grossSqft.toLocaleString().padStart(12)} sf   (${job.complexity})`);
+  L.push(`Labor-weighted area     ${schedule.weightedSqft.toLocaleString().padStart(12)} sf   <-- drives the schedule`);
+  L.push(`Sell rate               ${('$' + (job.contractPrice / schedule.grossSqft).toFixed(2)).padStart(12)} /sf gross`);
   L.push(`Crew                    ${String(crew.size).padStart(12)} framers @ ${crew.hoursPerDay} hrs, ${crew.daysPerWeek} days/wk`);
   L.push('');
+
+  if (schedule.takeoff.areas) {
+    L.push('TAKEOFF');
+    rule();
+    L.push('  Area                                       Gross sf   Weight   Labor sf');
+    for (const a of schedule.takeoff.areas) {
+      L.push(`  ${a.name.padEnd(40)}${a.sqft.toLocaleString().padStart(10)}` +
+             `${a.weight.toFixed(2).padStart(9)}${a.weightedSqft.toLocaleString().padStart(11)}`);
+    }
+    L.push(`  ${'TOTAL'.padEnd(40)}${schedule.grossSqft.toLocaleString().padStart(10)}` +
+           `${''.padStart(9)}${schedule.weightedSqft.toLocaleString().padStart(11)}`);
+    L.push('');
+  }
 
   L.push('SCHEDULE');
   rule();
@@ -323,10 +423,17 @@ export function toScoutPayload(m) {
     job: {
       name: cfg.job.name,
       contract_price: cfg.job.contractPrice,
-      framed_sqft: cfg.job.framedSqft,
+      gross_sqft: schedule.grossSqft,
+      weighted_sqft: schedule.weightedSqft,
       complexity: cfg.job.complexity,
       start_date: cfg.job.startDate,
-      sell_rate_per_sqft: round(cfg.job.contractPrice / cfg.job.framedSqft, 2),
+      sell_rate_per_sqft: round(cfg.job.contractPrice / schedule.grossSqft, 2),
+      areas: schedule.takeoff.areas
+        ? schedule.takeoff.areas.map((a) => ({
+            name: a.name, sqft: a.sqft, weight: a.weight,
+            weighted_sqft: a.weightedSqft, note: a.note ?? null,
+          }))
+        : null,
     },
     crew: { size: cfg.crew.size, hours_per_day: cfg.crew.hoursPerDay, days_per_week: cfg.crew.daysPerWeek },
     schedule: {

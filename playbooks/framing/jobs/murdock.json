@@ -1,0 +1,52 @@
+{
+  "_source": "Murdock Plan, City Point Homes, 4174 S Cumorah Dr, Salt Lake City UT 84124. Dated 3/3/2026. Areas from cover sheet PROJECT STATS + sheets A-1, A-2, A-4, S-2, S-3.",
+  "_weights": "Main floor = 1.00 baseline. Basement is finished living area but the shell is concrete foundation wall — framer builds interior partitions only, so 0.35. Garages are walls + roof with no interior complexity, 0.60. Covered patio/porch are roof structure on posts, 0.50.",
+  "_verify": "Garage areas are scaled off the plans, not read from a schedule — the cover sheet says only '6-Car Garage'. Basement garage is dimensioned 20'-10\" x 26'-4\" on A-1. Confirm the main-floor garage before this goes to a crew.",
+
+  "job": {
+    "name": "Murdock Plan — 4174 S Cumorah Dr",
+    "contractPrice": 42000,
+    "complexity": "complex",
+    "startDate": null,
+    "areas": [
+      { "name": "Main floor living", "sqft": 2883, "weight": 1.0, "note": "10' ceilings, butterfly vaults, steel" },
+      { "name": "Basement living (finished)", "sqft": 2348, "weight": 0.35, "note": "Interior partitions only; 9' ceiling" },
+      { "name": "Garage — main level", "sqft": 855, "weight": 0.6, "note": "SCALED, not dimensioned — verify" },
+      { "name": "Garage — basement level", "sqft": 549, "weight": 0.6, "note": "20'-10\" x 26'-4\" per A-1" },
+      { "name": "Covered patio", "sqft": 432, "weight": 0.5, "note": "36' x 12' per A-2" },
+      { "name": "Covered porch", "sqft": 110, "weight": 0.5, "note": "Scaled off A-2" }
+    ]
+  },
+
+  "crew": { "size": 4, "hoursPerDay": 9, "daysPerWeek": 5 },
+
+  "costs": {
+    "craneHours": 20,
+    "craneRate": 325,
+    "_craneNote": "Two mobilizations. Truss/vaulted-truss set plus a separate heavier pick for structural steel — RB-12 is W14x132, RB-19 is W12x87, plus HSS4x4 columns on both levels. Bigger machine and more hours than a standard truss set."
+  },
+
+  "phases": [
+    { "key": "layout_sill",    "name": "Layout, mudsill, anchor bolts",                 "share": 0.04 },
+    { "key": "main_deck",      "name": "Main floor deck — TJI/LVL, FB beams over basement", "share": 0.13 },
+    { "key": "basement_walls", "name": "Basement interior partition walls",             "share": 0.07 },
+    { "key": "main_walls",     "name": "Main floor walls — 10' plates, shear, holdowns", "share": 0.20 },
+    { "key": "steel_set",      "name": "Structural steel — beams, HSS columns",         "share": 0.05 },
+    { "key": "roof_structure", "name": "Roof — trusses, vaulted trusses, TJI",          "share": 0.17 },
+    { "key": "roof_sheathing", "name": "Roof sheathing, fascia, overhangs",             "share": 0.10 },
+    { "key": "garage",         "name": "Garage framing — both levels",                  "share": 0.08 },
+    { "key": "patio_porch",    "name": "Covered patio and porch structure",             "share": 0.04 },
+    { "key": "ext_sheathing",  "name": "Exterior sheathing, shear panels, hardware",    "share": 0.08 },
+    { "key": "backing_stairs", "name": "Backing, blocking, stairs, elevator shaft",     "share": 0.03 },
+    { "key": "punch",          "name": "Punch, clean, frame inspection",                "share": 0.01 }
+  ],
+
+  "draws": [
+    { "after": "main_deck",      "pct": 0.15, "gate": "Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule" },
+    { "after": "main_walls",     "pct": 0.25, "gate": "Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued" },
+    { "after": "roof_structure", "pct": 0.20, "gate": "Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted" },
+    { "after": "roof_sheathing", "pct": 0.15, "gate": "Roof sheathing 15/32\" min nailed to schedule, fascia straight, ready for dry-in" },
+    { "after": "ext_sheathing",  "pct": 0.15, "gate": "Exterior sheathing and shear complete, every strap and hanger fully nailed" },
+    { "after": "punch",          "pct": 0.10, "gate": "Frame inspection PASSED first try, site broom-clean" }
+  ]
+}
