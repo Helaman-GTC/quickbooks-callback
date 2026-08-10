@@ -1,0 +1,299 @@
+{
+  "schema": "gtc.framing.piece_rate/v1",
+  "job": {
+    "name": "Murdock Plan — 4174 S Cumorah Dr",
+    "contract_price": 42000,
+    "gross_sqft": 7177,
+    "weighted_sqft": 4818,
+    "complexity": "complex",
+    "start_date": null,
+    "sell_rate_per_sqft": 5.85,
+    "areas": [
+      {
+        "name": "Main floor living",
+        "sqft": 2883,
+        "weight": 1,
+        "weighted_sqft": 2883,
+        "note": "10' ceilings, butterfly vaults, steel"
+      },
+      {
+        "name": "Basement living (finished)",
+        "sqft": 2348,
+        "weight": 0.35,
+        "weighted_sqft": 822,
+        "note": "Interior partitions only; 9' ceiling"
+      },
+      {
+        "name": "Garage — main level",
+        "sqft": 855,
+        "weight": 0.6,
+        "weighted_sqft": 513,
+        "note": "SCALED, not dimensioned — verify"
+      },
+      {
+        "name": "Garage — basement level",
+        "sqft": 549,
+        "weight": 0.6,
+        "weighted_sqft": 329,
+        "note": "20'-10\" x 26'-4\" per A-1"
+      },
+      {
+        "name": "Covered patio",
+        "sqft": 432,
+        "weight": 0.5,
+        "weighted_sqft": 216,
+        "note": "36' x 12' per A-2"
+      },
+      {
+        "name": "Covered porch",
+        "sqft": 110,
+        "weight": 0.5,
+        "weighted_sqft": 55,
+        "note": "Scaled off A-2"
+      }
+    ]
+  },
+  "crew": {
+    "size": 5,
+    "hours_per_day": 9,
+    "days_per_week": 5
+  },
+  "schedule": {
+    "sqft_per_man_day_target": 48.2,
+    "man_days": 100,
+    "crew_days": 20,
+    "man_hours": 900,
+    "calendar_weeks": 4,
+    "phases": [
+      {
+        "key": "layout_sill",
+        "name": "Layout, mudsill, anchor bolts",
+        "crew_days": 0.8,
+        "due_by_workday": 1
+      },
+      {
+        "key": "main_deck",
+        "name": "Main floor deck — TJI/LVL, FB beams over basement",
+        "crew_days": 2.6,
+        "due_by_workday": 4
+      },
+      {
+        "key": "basement_walls",
+        "name": "Basement interior partition walls",
+        "crew_days": 1.4,
+        "due_by_workday": 5
+      },
+      {
+        "key": "main_walls",
+        "name": "Main floor walls — 10' plates, shear, holdowns",
+        "crew_days": 4,
+        "due_by_workday": 9
+      },
+      {
+        "key": "steel_set",
+        "name": "Structural steel — beams, HSS columns",
+        "crew_days": 1,
+        "due_by_workday": 10
+      },
+      {
+        "key": "roof_structure",
+        "name": "Roof — trusses, vaulted trusses, TJI",
+        "crew_days": 3.4,
+        "due_by_workday": 14
+      },
+      {
+        "key": "roof_sheathing",
+        "name": "Roof sheathing, fascia, overhangs",
+        "crew_days": 2,
+        "due_by_workday": 16
+      },
+      {
+        "key": "garage",
+        "name": "Garage framing — both levels",
+        "crew_days": 1.6,
+        "due_by_workday": 17
+      },
+      {
+        "key": "patio_porch",
+        "name": "Covered patio and porch structure",
+        "crew_days": 0.8,
+        "due_by_workday": 18
+      },
+      {
+        "key": "ext_sheathing",
+        "name": "Exterior sheathing, shear panels, hardware",
+        "crew_days": 1.6,
+        "due_by_workday": 20
+      },
+      {
+        "key": "backing_stairs",
+        "name": "Backing, blocking, stairs, elevator shaft",
+        "crew_days": 0.6,
+        "due_by_workday": 20
+      },
+      {
+        "key": "punch",
+        "name": "Punch, clean, frame inspection",
+        "crew_days": 0.2,
+        "due_by_workday": 20
+      }
+    ]
+  },
+  "costs": {
+    "lines": [
+      {
+        "key": "crane",
+        "label": "Crane — 6 hrs @ $300/hr",
+        "amount": 1800
+      },
+      {
+        "key": "forklift",
+        "label": "Telehandler (owned) — 20 crew-days @ $45/day fuel & maint",
+        "amount": 900
+      },
+      {
+        "key": "fasteners",
+        "label": "Nails & hardware — 7,177 sf gross @ $0.15/sf",
+        "amount": 1077
+      },
+      {
+        "key": "consumables",
+        "label": "Consumables — 7,177 sf gross @ $0.06/sf",
+        "amount": 431
+      },
+      {
+        "key": "fuel",
+        "label": "Fuel & truck — 20 crew-days @ $45",
+        "amount": 900
+      },
+      {
+        "key": "warranty",
+        "label": "Warranty / callback reserve — 1.5%",
+        "amount": 630
+      }
+    ],
+    "total": 5738,
+    "time_dependent_total": 1800,
+    "burn_per_extra_crew_day": 90
+  },
+  "piece_rate": {
+    "awarded": 24000,
+    "awarded_tier": "awarded",
+    "per_sqft": 3.34,
+    "crew_hourly_equivalent": 26.67,
+    "tiers": [
+      {
+        "tier": "red",
+        "margin_pct": 0.12,
+        "margin_dollars": 5040,
+        "piece_rate": 31222,
+        "per_sqft": 4.35,
+        "crew_hourly_equivalent": 34.69
+      },
+      {
+        "tier": "yellow",
+        "margin_pct": 0.2,
+        "margin_dollars": 8400,
+        "piece_rate": 27862,
+        "per_sqft": 3.88,
+        "crew_hourly_equivalent": 30.96
+      },
+      {
+        "tier": "green",
+        "margin_pct": 0.3,
+        "margin_dollars": 12600,
+        "piece_rate": 23662,
+        "per_sqft": 3.3,
+        "crew_hourly_equivalent": 26.29
+      }
+    ]
+  },
+  "draws": [
+    {
+      "phase_key": "main_deck",
+      "milestone": "Main floor deck — TJI/LVL, FB beams over basement",
+      "due_by_workday": 4,
+      "pct": 0.15,
+      "amount": 3600,
+      "cumulative": 3600,
+      "gate": "Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule"
+    },
+    {
+      "phase_key": "main_walls",
+      "milestone": "Main floor walls — 10' plates, shear, holdowns",
+      "due_by_workday": 9,
+      "pct": 0.25,
+      "amount": 6000,
+      "cumulative": 9600,
+      "gate": "Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued"
+    },
+    {
+      "phase_key": "roof_structure",
+      "milestone": "Roof — trusses, vaulted trusses, TJI",
+      "due_by_workday": 14,
+      "pct": 0.2,
+      "amount": 4800,
+      "cumulative": 14400,
+      "gate": "Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted"
+    },
+    {
+      "phase_key": "roof_sheathing",
+      "milestone": "Roof sheathing, fascia, overhangs",
+      "due_by_workday": 16,
+      "pct": 0.15,
+      "amount": 3600,
+      "cumulative": 18000,
+      "gate": "Roof sheathing 15/32\" min nailed to schedule, fascia straight, ready for dry-in"
+    },
+    {
+      "phase_key": "ext_sheathing",
+      "milestone": "Exterior sheathing, shear panels, hardware",
+      "due_by_workday": 20,
+      "pct": 0.15,
+      "amount": 3600,
+      "cumulative": 21600,
+      "gate": "Exterior sheathing and shear complete, every strap and hanger fully nailed"
+    },
+    {
+      "phase_key": "punch",
+      "milestone": "Punch, clean, frame inspection",
+      "due_by_workday": 20,
+      "pct": 0.1,
+      "amount": 2400,
+      "cumulative": 24000,
+      "gate": "Frame inspection PASSED first try, site broom-clean"
+    }
+  ],
+  "kpis": [
+    {
+      "key": "sqft_per_man_day",
+      "target": 48.2,
+      "unit": "sf",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "crew_days_actual_vs_target",
+      "target": 20,
+      "unit": "days",
+      "direction": "lower_is_better"
+    },
+    {
+      "key": "frame_inspection_first_pass",
+      "target": 1,
+      "unit": "boolean",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "margin_pct_actual",
+      "target": 0.292,
+      "unit": "pct",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "rework_hours",
+      "target": 0,
+      "unit": "hours",
+      "direction": "lower_is_better"
+    }
+  ]
+}

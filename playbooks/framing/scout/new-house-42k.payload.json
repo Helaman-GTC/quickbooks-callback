@@ -1,0 +1,240 @@
+{
+  "schema": "gtc.framing.piece_rate/v1",
+  "job": {
+    "name": "New house — 42k framing (new crew)",
+    "contract_price": 42000,
+    "gross_sqft": 3800,
+    "weighted_sqft": 3800,
+    "complexity": "custom",
+    "start_date": null,
+    "sell_rate_per_sqft": 11.05,
+    "areas": null
+  },
+  "crew": {
+    "size": 4,
+    "hours_per_day": 9,
+    "days_per_week": 5
+  },
+  "schedule": {
+    "sqft_per_man_day_target": 40,
+    "man_days": 95,
+    "crew_days": 24,
+    "man_hours": 855,
+    "calendar_weeks": 4.8,
+    "phases": [
+      {
+        "key": "layout_sill",
+        "name": "Layout, mudsill, anchor bolts",
+        "crew_days": 1.2,
+        "due_by_workday": 2
+      },
+      {
+        "key": "main_deck",
+        "name": "Main floor deck — joists + sheathing",
+        "crew_days": 2.9,
+        "due_by_workday": 5
+      },
+      {
+        "key": "main_walls",
+        "name": "Main floor walls — build, stand, plumb & line",
+        "crew_days": 4.3,
+        "due_by_workday": 9
+      },
+      {
+        "key": "upper_deck",
+        "name": "Upper floor deck",
+        "crew_days": 1.9,
+        "due_by_workday": 11
+      },
+      {
+        "key": "upper_walls",
+        "name": "Upper floor walls",
+        "crew_days": 3.3,
+        "due_by_workday": 14
+      },
+      {
+        "key": "roof_structure",
+        "name": "Roof — trusses set / stick framing",
+        "crew_days": 3.3,
+        "due_by_workday": 17
+      },
+      {
+        "key": "roof_sheathing",
+        "name": "Roof sheathing, fascia, overhangs",
+        "crew_days": 2.1,
+        "due_by_workday": 19
+      },
+      {
+        "key": "ext_sheathing",
+        "name": "Exterior sheathing, shear, hardware",
+        "crew_days": 2.4,
+        "due_by_workday": 22
+      },
+      {
+        "key": "backing_stairs",
+        "name": "Backing, blocking, stairs, interior details",
+        "crew_days": 1.7,
+        "due_by_workday": 24
+      },
+      {
+        "key": "punch",
+        "name": "Punch, clean, frame inspection",
+        "crew_days": 0.7,
+        "due_by_workday": 24
+      }
+    ]
+  },
+  "costs": {
+    "lines": [
+      {
+        "key": "crane",
+        "label": "Crane — 12 hrs @ $275/hr",
+        "amount": 3300
+      },
+      {
+        "key": "forklift",
+        "label": "Telehandler — 1.11 mo @ $2,600/mo",
+        "amount": 2886
+      },
+      {
+        "key": "fasteners",
+        "label": "Nails & hardware — 3,800 sf gross @ $0.35/sf",
+        "amount": 1330
+      },
+      {
+        "key": "consumables",
+        "label": "Consumables — 3,800 sf gross @ $0.15/sf",
+        "amount": 570
+      },
+      {
+        "key": "fuel",
+        "label": "Fuel & truck — 24 crew-days @ $45",
+        "amount": 1080
+      },
+      {
+        "key": "supervision",
+        "label": "Supervision — 24 crew-days @ $120",
+        "amount": 2880
+      },
+      {
+        "key": "warranty",
+        "label": "Warranty / callback reserve — 1.5%",
+        "amount": 630
+      }
+    ],
+    "total": 12676,
+    "time_dependent_total": 6846,
+    "burn_per_extra_crew_day": 285
+  },
+  "piece_rate": {
+    "awarded": 20924,
+    "awarded_tier": "yellow",
+    "per_sqft": 5.51,
+    "crew_hourly_equivalent": 24.22,
+    "tiers": [
+      {
+        "tier": "red",
+        "margin_pct": 0.12,
+        "margin_dollars": 5040,
+        "piece_rate": 24284,
+        "per_sqft": 6.39,
+        "crew_hourly_equivalent": 28.11
+      },
+      {
+        "tier": "yellow",
+        "margin_pct": 0.2,
+        "margin_dollars": 8400,
+        "piece_rate": 20924,
+        "per_sqft": 5.51,
+        "crew_hourly_equivalent": 24.22
+      },
+      {
+        "tier": "green",
+        "margin_pct": 0.3,
+        "margin_dollars": 12600,
+        "piece_rate": 16724,
+        "per_sqft": 4.4,
+        "crew_hourly_equivalent": 19.36
+      }
+    ]
+  },
+  "draws": [
+    {
+      "phase_key": "main_walls",
+      "milestone": "Main floor walls — build, stand, plumb & line",
+      "due_by_workday": 9,
+      "pct": 0.25,
+      "amount": 5231,
+      "cumulative": 5231,
+      "gate": "Walls plumb & lined, corners square, shear nailed to schedule"
+    },
+    {
+      "phase_key": "upper_walls",
+      "milestone": "Upper floor walls",
+      "due_by_workday": 14,
+      "pct": 0.2,
+      "amount": 4185,
+      "cumulative": 9416,
+      "gate": "Upper walls standing, plumb & lined, temp bracing in place"
+    },
+    {
+      "phase_key": "roof_sheathing",
+      "milestone": "Roof sheathing, fascia, overhangs",
+      "due_by_workday": 19,
+      "pct": 0.25,
+      "amount": 5231,
+      "cumulative": 14647,
+      "gate": "Roof dried-in ready, sheathing nailed to schedule, fascia straight"
+    },
+    {
+      "phase_key": "backing_stairs",
+      "milestone": "Backing, blocking, stairs, interior details",
+      "due_by_workday": 24,
+      "pct": 0.2,
+      "amount": 4185,
+      "cumulative": 18832,
+      "gate": "All backing/blocking per checklist, stairs cut to code rise/run"
+    },
+    {
+      "phase_key": "punch",
+      "milestone": "Punch, clean, frame inspection",
+      "due_by_workday": 24,
+      "pct": 0.1,
+      "amount": 2092,
+      "cumulative": 20924,
+      "gate": "Frame inspection PASSED first try, site broom-clean"
+    }
+  ],
+  "kpis": [
+    {
+      "key": "sqft_per_man_day",
+      "target": 40,
+      "unit": "sf",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "crew_days_actual_vs_target",
+      "target": 24,
+      "unit": "days",
+      "direction": "lower_is_better"
+    },
+    {
+      "key": "frame_inspection_first_pass",
+      "target": 1,
+      "unit": "boolean",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "margin_pct_actual",
+      "target": 0.2,
+      "unit": "pct",
+      "direction": "higher_is_better"
+    },
+    {
+      "key": "rework_hours",
+      "target": 0,
+      "unit": "hours",
+      "direction": "lower_is_better"
+    }
+  ]
+}

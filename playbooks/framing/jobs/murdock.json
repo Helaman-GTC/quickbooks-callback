@@ -1,0 +1,184 @@
+{
+  "_source": "Murdock Plan, City Point Homes, 4174 S Cumorah Dr, Salt Lake City UT 84124. Dated 3/3/2026. Areas from cover sheet PROJECT STATS + sheets A-1, A-2, A-4, S-2, S-3.",
+  "_weights": "Main floor = 1.00 baseline. Basement is finished living area but the shell is concrete foundation wall — framer builds interior partitions only, so 0.35. Garages are walls + roof with no interior complexity, 0.60. Covered patio/porch are roof structure on posts, 0.50.",
+  "_verify": "Garage areas are scaled off the plans, not read from a schedule — the cover sheet says only '6-Car Garage'. Basement garage is dimensioned 20'-10\" x 26'-4\" on A-1. Confirm the main-floor garage before this goes to a crew.",
+  "job": {
+    "name": "Murdock Plan — 4174 S Cumorah Dr",
+    "contractPrice": 42000,
+    "complexity": "complex",
+    "startDate": null,
+    "areas": [
+      {
+        "name": "Main floor living",
+        "sqft": 2883,
+        "weight": 1.0,
+        "note": "10' ceilings, butterfly vaults, steel"
+      },
+      {
+        "name": "Basement living (finished)",
+        "sqft": 2348,
+        "weight": 0.35,
+        "note": "Interior partitions only; 9' ceiling"
+      },
+      {
+        "name": "Garage — main level",
+        "sqft": 855,
+        "weight": 0.6,
+        "note": "SCALED, not dimensioned — verify"
+      },
+      {
+        "name": "Garage — basement level",
+        "sqft": 549,
+        "weight": 0.6,
+        "note": "20'-10\" x 26'-4\" per A-1"
+      },
+      {
+        "name": "Covered patio",
+        "sqft": 432,
+        "weight": 0.5,
+        "note": "36' x 12' per A-2"
+      },
+      {
+        "name": "Covered porch",
+        "sqft": 110,
+        "weight": 0.5,
+        "note": "Scaled off A-2"
+      }
+    ],
+    "crewDaysTarget": 20,
+    "awardedPieceRate": 24000
+  },
+  "crew": {
+    "size": 5,
+    "hoursPerDay": 9,
+    "daysPerWeek": 5
+  },
+  "costs": {
+    "craneHours": 6,
+    "craneRate": 300,
+    "_craneNote": "Kurt: 'most will be done by a fork.' Owned telehandler handles trusses and the bulk of the lifting on this rambler. Crane budgeted only for the heaviest structural steel picks (RB-12 W14x132, RB-19 W12x87). If the fork genuinely covers everything, set craneHours to 0.",
+    "forkliftMode": "owned",
+    "forkliftOwnedPerDay": 45,
+    "_forkliftNote": "Kurt owns the telehandler. Job carries fuel, maintenance and wear only, not rental.",
+    "fastenersPerSqft": 0.15,
+    "_fastenerNote": "Nails only. Holdowns, straps, hangers and shear hardware come in the builder's lumber package.",
+    "consumablesPerSqft": 0.06,
+    "supervisionPerCrewDay": 0,
+    "_supervisionNote": "Kurt's time is booked to overhead, not to the job. Margin below is therefore gross margin before his own time.",
+    "fuelPerCrewDay": 45,
+    "warrantyReservePct": 0.015,
+    "hardwareSuppliedBy": "builder"
+  },
+  "phases": [
+    {
+      "key": "layout_sill",
+      "name": "Layout, mudsill, anchor bolts",
+      "share": 0.04
+    },
+    {
+      "key": "main_deck",
+      "name": "Main floor deck — TJI/LVL, FB beams over basement",
+      "share": 0.13
+    },
+    {
+      "key": "basement_walls",
+      "name": "Basement interior partition walls",
+      "share": 0.07
+    },
+    {
+      "key": "main_walls",
+      "name": "Main floor walls — 10' plates, shear, holdowns",
+      "share": 0.2
+    },
+    {
+      "key": "steel_set",
+      "name": "Structural steel — beams, HSS columns",
+      "share": 0.05
+    },
+    {
+      "key": "roof_structure",
+      "name": "Roof — trusses, vaulted trusses, TJI",
+      "share": 0.17
+    },
+    {
+      "key": "roof_sheathing",
+      "name": "Roof sheathing, fascia, overhangs",
+      "share": 0.1
+    },
+    {
+      "key": "garage",
+      "name": "Garage framing — both levels",
+      "share": 0.08
+    },
+    {
+      "key": "patio_porch",
+      "name": "Covered patio and porch structure",
+      "share": 0.04
+    },
+    {
+      "key": "ext_sheathing",
+      "name": "Exterior sheathing, shear panels, hardware",
+      "share": 0.08
+    },
+    {
+      "key": "backing_stairs",
+      "name": "Backing, blocking, stairs, elevator shaft",
+      "share": 0.03
+    },
+    {
+      "key": "punch",
+      "name": "Punch, clean, frame inspection",
+      "share": 0.01
+    }
+  ],
+  "draws": [
+    {
+      "after": "main_deck",
+      "pct": 0.15,
+      "gate": "Deck square and level, FB beams and HSS columns set per S-2, glued and nailed to schedule"
+    },
+    {
+      "after": "main_walls",
+      "pct": 0.25,
+      "gate": "Walls plumb & lined, corners square, all 74 shear panels nailed to schedule, holdowns torqued"
+    },
+    {
+      "after": "roof_structure",
+      "pct": 0.2,
+      "gate": "Trusses and vaulted trusses set and braced per truss engineering, steel beams seated and bolted"
+    },
+    {
+      "after": "roof_sheathing",
+      "pct": 0.15,
+      "gate": "Roof sheathing 15/32\" min nailed to schedule, fascia straight, ready for dry-in"
+    },
+    {
+      "after": "ext_sheathing",
+      "pct": 0.15,
+      "gate": "Exterior sheathing and shear complete, every strap and hanger fully nailed"
+    },
+    {
+      "after": "punch",
+      "pct": 0.1,
+      "gate": "Frame inspection PASSED first try, site broom-clean"
+    }
+  ],
+  "_schedule": "Schedule set by Kurt: 5 framers x 4 weeks = 20 crew-days. This PINS the schedule and overrides the model's derived production rate. Implied rate is reported on every run - check it against actuals at close-out.",
+  "_award": "Awarded $24,000 = ~$1,200/day x 20 days (Kurt's number). $26.67/man-hour.",
+  "_scout": "Scout project GTC-SCOUT-2026-0048 (Murdock Residence). Drive: https://drive.google.com/drive/folders/1F2ANEzl3FT9lXyAPqLDQYO13yj-c6nOV",
+  "_canonical": {
+    "source": "GTC-OPERATING-PLAYBOOK.md v1.0, effective 2026-08-05, Kurt Antonino",
+    "HC-1": "Margin tiers RED 12 / YELLOW 20 / GREEN 30, margin-on-price (price = cost/(1-margin)). Default YELLOW. This model computes margin = price x pct, which IS margin-on-price. Verified consistent.",
+    "HC-2": "No GC fees, supervision fees, general conditions or overhead lines in a framing bid, ever. This is why supervisionPerCrewDay is 0 - it is canonically required, not a preference.",
+    "HC-3": "Framing scope = labor + nails + crane + forklift. Lumber out of scope. WARNING: nails, crane, forklift and transport must appear as ONE 'Crane and Nails' line (R6/R13) on a client-facing proposal, never as separate lines. The itemized cost stack below is INTERNAL ONLY.",
+    "HC-5": "Canonical crew-day cost $1,293.01 at 9hr (Engage PEO 947-PAY-ALLOCATION, 2026-08-04). Note the repo also carries $1,063.81 for a 4-man crew-day (D-02) - two different bases, worth reconciling.",
+    "HC-5.1": "Field labor burden 21.86% = the '$22 per hundred' from the discovery call. It is a PAYROLL BURDEN RATE per $100 of payroll, not a rate per SF. Framers: $15.00/hr on payroll + $12.00/hr off payroll = $27.00/hr actual comp. 5 x 9 x $27 = $1,215/day, which is Kurt's ~$1,200/day figure.",
+    "R18.1": "The 8-12 gross SF per man-hour band is a BORROWED industry norm, not measured GTC data (gap G-04). Used here only as a sanity rail on the schedule.",
+    "G-20": "No estimate-to-actual feedback has ever reached Scout's rate card. Logging actual crew-days at close-out on this job is the first entry."
+  },
+  "_bandcheck": "20 crew-days => 7.97 gross SF/man-hour. The 8-12 band implies 14-20 crew-days, so this schedule sits at the conservative edge of the band and has slack. The model's own 'complex' default (32 weighted sf/man-day) implied 38 crew-days = 5.25 SF/man-hour, well below the band floor - the default was too slow and should be recalibrated after close-out.",
+  "productivityBand": {
+    "low": 8,
+    "high": 12
+  }
+}

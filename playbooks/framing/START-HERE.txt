@@ -1,0 +1,93 @@
+GREEN TECH FRAMING PLAYBOOK
+Packaged 2026-08-10 · branch claude/framing-crew-playbook-qlmb51
+
+===========================================================================
+WHO GETS WHAT — read this before you send anything to anyone
+===========================================================================
+
+GOES TO THE CREW LEAD
+  agreements/murdock-plan-4174-s-cumorah-dr.es.md   <- Spanish, what he signs
+  agreements/murdock-plan-4174-s-cumorah-dr.en.md   <- English, same document
+
+NEVER GOES TO THE CREW
+  briefs/murdock-plan-4174-s-cumorah-dr.md          <- SHOWS YOUR MARGIN
+  jobs/murdock-FINDINGS.md                          <- bid review
+  jobs/murdock.json                                 <- costs and margin inputs
+
+NEVER GOES TO A BUILDER AS-IS
+  Anything in briefs/. HC-3 says nails, crane, forklift and transport are
+  ONE "Crane and Nails" line on a client proposal. The itemized cost stack
+  is internal only. There is no R15 proposal generator yet.
+
+GOES TO WHOEVER MAINTAINS HERMES
+  scout/R19.2-PATCH.md        <- drop-in patch for scout_pricing_engine.json
+  scout/INTEGRATION.md        <- how this fits alongside Scout v2.9
+  scout/*.payload.json        <- machine-readable job payloads
+
+===========================================================================
+RUN IT
+===========================================================================
+
+Needs Node. No dependencies, no install, no npm.
+
+  cd playbooks/framing
+  J=jobs/murdock.json
+
+  node piece-rate.js     $J           # full model report
+  node make-brief.js     $J           # internal brief      -> briefs/
+  node make-agreement.js $J           # crew agreement EN+ES -> agreements/
+  node piece-rate.js     $J --json    # Scout payload
+
+Change a number ONLY in jobs/murdock.json, then re-run. Nothing in this
+package is hand-maintained except the .js files, PLAYBOOK.md, README.md and
+the jobs/*.json inputs. Everything else is generated and will be overwritten.
+
+===========================================================================
+RUNNING THE LIVE JOB
+===========================================================================
+
+One entry at the end of each day, thirty seconds, from the lead's phone.
+
+  node crew-log.js add $J --date 2026-08-12 \
+       --phase main_deck --men 5 --hours 9 --sqft 520
+
+  node crew-log.js add $J --date 2026-08-13 \
+       --excused "lumber short, 14 TJI missing"
+
+  node crew-log.js status $J          # phone view, English
+  node crew-log.js status $J --es     # phone view, Spanish
+  node crew-log.js export $J          # crew-day-log CSV for Scout
+  node crew-log.js push $J            # Talon's daily status projection
+
+An excused day advances the calendar but never burns a scheduled crew-day.
+That clause is in the signed agreement and it is enforced in code, which is
+the only reason it means anything.
+
+===========================================================================
+MURDOCK AT A GLANCE
+===========================================================================
+
+  Contract        $42,000 labor-only, City Point Homes, settled
+  Crew piece rate $24,000 awarded, fixed at award
+  Schedule        20 crew-days, 5 framers x 9 hrs
+  Takeoff         7,177 SF gross / 4,818 SF labor-weighted
+  Band check      7.97 gross SF per man-hour — conservative edge of 8-12
+  Draws           6, gated on the milestone walks in PLAYBOOK.md section 6
+
+The crew's rate is fixed, so every day they finish early is their raise.
+Show the lead the $/hr-by-finish-time column. Never show him the margin column.
+
+===========================================================================
+WHAT IS NOT DONE
+===========================================================================
+
+  - No R15 client-proposal generator. Crew document only.
+  - Talon's output path is inferred from the operating playbook, not read
+    from talon_v2_control.py. Override with --out-dir until confirmed.
+  - push writes the file; a cron still has to run it. talondailyaccount
+    (6:50 weekdays) is the natural host. No Discord handler answers
+    "framing jobs" yet.
+  - R19.2-PATCH.md is written and unshipped.
+  - jobs/new-house-42k.json is a synthetic example, not a live bid.
+
+Full detail in README.md. Method and decision rules in PLAYBOOK.md.
