@@ -166,7 +166,9 @@ Closes R18 / gap G-04 and feeds G-20.
 - **`push` writes the projection; a cron still has to run it.** `talondailyaccount`
   (6:50 weekdays, "daily schedule accountability") is the natural host — that cron
   is already exactly this job. No Discord handler answers `framing jobs` yet.
-- **R19.2 gap is now fillable.** v2.9 states GTC holds no cost figures for crane,
-  nails or mobilization. This model carries Kurt-confirmed figures for all three
-  (`jobs/murdock.json → costs`). They should go back into v2.9.
+- **R19.2 patch is written and unshipped.** `scout/R19.2-PATCH.md` carries the
+  JSON fragment, replacement rule text and worked example that take v2.9's
+  whole-job GP metric from INCOMPLETE to PARTIAL. Hand it to whoever maintains
+  `scout_pricing_engine.json`. Mobilization and haul-off are still uncaptured, so
+  it does not go to complete.
 - **`jobs/new-house-42k.json`** is a synthetic worked example, not a live bid.
